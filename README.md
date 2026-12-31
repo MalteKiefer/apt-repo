@@ -1,7 +1,15 @@
 # apt-repo
 
+[![CI](https://github.com/MalteKiefer/apt-repo/actions/workflows/ci.yml/badge.svg)](https://github.com/MalteKiefer/apt-repo/actions/workflows/ci.yml)
+[![Release](https://github.com/MalteKiefer/apt-repo/actions/workflows/release.yml/badge.svg)](https://github.com/MalteKiefer/apt-repo/actions/workflows/release.yml)
+[![Update check](https://github.com/MalteKiefer/apt-repo/actions/workflows/update-check.yml/badge.svg)](https://github.com/MalteKiefer/apt-repo/actions/workflows/update-check.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/MalteKiefer/apt-repo/badge)](https://securityscorecards.dev/viewer/?uri=github.com/MalteKiefer/apt-repo)
+
 Signed APT repository at `https://repo.kiefer-networks.de/apt`, suite `stable`,
 for Debian and Ubuntu (amd64, arm64).
+
+This is a personal packaging project. It is not affiliated with or endorsed by
+Debian, Ubuntu or any software vendor.
 
 ## Set up a machine
 
@@ -24,14 +32,34 @@ Automatic updates need `unattended-upgrades` to be enabled:
 sudo dpkg-reconfigure -plow unattended-upgrades
 ```
 
+## Packages
+
+<!-- packages:start -->
+| Package | Version | Description |
+|---|---|---|
+| [`kiefer-repo`](https://github.com/MalteKiefer/apt-repo) | 1.0.0 | APT source and signing key for repo.kiefer-networks.de |
+<!-- packages:end -->
+
+## How updates work
+
+1. `update-check.yml` runs every 6 hours and opens a pull request per new
+   upstream version.
+2. The same run waits for CI and CodeQL, merges and starts `release.yml`. A
+   failure opens an issue.
+3. The server picks up the release within the hour.
+4. Machines install it through `unattended-upgrades`.
+
 ## Add a package
 
 1. Create `packages/<name>/nfpm.yaml` ([nfpm reference](https://nfpm.goreleaser.com/docs/configuration/)).
 2. If content has to be downloaded, add an executable `build.sh` next to it and
    check a pinned SHA256.
-3. Raise `version` for every change. The server ignores equal or older versions.
-4. Merge the pull request, then approve the `Release` run. Each release holds all
-   packages.
+3. For automatic updates add an executable `latest` that prints
+   `<version> <sha256>` of the newest upstream release. `build.sh` reads the
+   version from `nfpm.yaml` and the checksum from the file `sha256`.
+4. Raise `version` for every change. The server ignores equal or older versions.
+5. Run `scripts/readme.sh` and open a pull request. Merging it publishes. Each
+   release holds all packages.
 
 ## Server
 

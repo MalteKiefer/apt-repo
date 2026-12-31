@@ -1,0 +1,54 @@
+name: Update check
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update-check
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Check for new versions
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write # push the update branch and merge it
+      pull-requests: write # open the update pull request
+      actions: write # start CI, CodeQL and the release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Open and merge updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+          scripts/update.sh --pr
+
+  # a failed update is not proposed again, so somebody has to know
+  notify:
+    name: Report a failed run
+    needs: update
+    if: failure()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write # open the report
+    steps:
+      - name: Open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: >
+          gh issue create --assignee "$GITHUB_REPOSITORY_OWNER"
+          --title "Update run failed" --body "Check $RUN_URL"

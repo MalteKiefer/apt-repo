@@ -18,7 +18,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    environment: release # needs approval
+    environment: release # limited to main
     permissions:
       contents: write # create the release
       id-token: write # sign the provenance attestation with Sigstore
@@ -48,3 +48,21 @@ jobs:
           cp "$BUNDLE" dist/attestations.jsonl
           gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Packages, build $GITHUB_RUN_NUMBER" --notes "All packages built from $GITHUB_SHA."
+
+  notify:
+    name: Report a failed release
+    needs: release
+    if: failure()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write # open the report
+    steps:
+      - name: Open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: >
+          gh issue create --assignee "$GITHUB_REPOSITORY_OWNER"
+          --title "Package release failed" --body "Check $RUN_URL"
