@@ -56,14 +56,30 @@ while IFS=$'\t' read -r tag name url bundle; do
   debs+=("$dir/$name")
 done <<< "$list"
 
+failed=0
 for deb in "${debs[@]}"; do
   pkg=$(dpkg-deb -f "$deb" Package)
   new=$(dpkg-deb -f "$deb" Version)
   arch=$(dpkg-deb -f "$deb" Architecture)
   # again from the package itself, and for releases that hold the same file twice
   if stale "$pkg" "$arch" "$new"; then continue; fi
-  reprepro -b "$base" -S admin -P optional includedeb stable "$deb"
+  # some upstreams put a URL into Source, which reprepro refuses: drop such a field
+  source=$(dpkg-deb -f "$deb" Source)
+  if [[ -n $source && ! $source =~ ^[a-z0-9][a-z0-9+.-]+( \([^()/]+\))?$ ]]; then
+    tree=$(mktemp -d -p "$work")
+    dpkg-deb -R "$deb" "$tree"
+    sed -i '/^Source:/d' "$tree/DEBIAN/control"
+    dpkg-deb --root-owner-group -Zxz -b "$tree" "$deb" >/dev/null
+    rm -rf "$tree"
+  fi
+  # one broken package must not hold back the others
+  if ! reprepro -b "$base" -S admin -P optional includedeb stable "$deb"; then
+    echo "failed: $pkg $new $arch" >&2
+    failed=1
+    continue
+  fi
   # stable URL to set up a new machine
   if [[ $pkg == kiefer-repo ]]; then install -m 644 "$deb" "$web/kiefer-repo.deb"; fi
   echo "published $pkg $new $arch"
 done
+exit "$failed"
