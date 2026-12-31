@@ -16,7 +16,7 @@ jobs:
     name: Check for new versions
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 350 # each update waits for its CI
     permissions:
       contents: write # push the update branch and merge it
       pull-requests: write # open the update pull request

@@ -9,7 +9,7 @@ web=${WEB:-/srv/apt/public}
 work=$(mktemp -d -p "${TMPDIR:-/var/tmp}") # disk, not a tmpfs
 trap 'rm -rf "$work"' EXIT
 
-fetch() { curl -fsSL --proto '=https' --retry 3 --max-filesize 500000000 "$@"; }
+fetch() { curl -fsSL --proto '=https' --retry 3 --max-filesize 2000000000 "$@"; }
 # published version of package $1 for architecture $2, empty if none
 published() {
   local filter=()

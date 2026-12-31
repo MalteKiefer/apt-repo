@@ -13,6 +13,8 @@ for name in "$@"; do
     arches=all
     if [[ -f arches ]]; then arches=$(<arches); fi
     for ARCH in $arches; do
+      # CI builds one architecture per job: runners have little disk
+      if [[ -n ${ONLY_ARCH:-} && $ARCH != all && $ARCH != "$ONLY_ARCH" ]]; then continue; fi
       export ARCH
       if [[ -x build.sh ]]; then OUT=$out ./build.sh; fi
       # without "contents" build.sh delivers a finished .deb itself

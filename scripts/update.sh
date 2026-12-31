@@ -21,8 +21,14 @@ propose() { # branch title body command...: run the command, then PR, test and m
   # pushes made with GITHUB_TOKEN start no workflows, so start them by hand
   gh workflow run ci.yml --ref "$branch"
   gh workflow run codeql.yml --ref "$branch"
-  sleep 60
-  gh pr checks "$branch" --watch --required --fail-fast
+  sleep 30
+  # watch the runs themselves: the required check appears only after the install jobs
+  local workflow id
+  for workflow in ci.yml codeql.yml; do
+    id=$(gh run list --workflow "$workflow" --branch "$branch" --event workflow_dispatch \
+      --limit 1 --json databaseId --jq '.[0].databaseId')
+    gh run watch "$id" --exit-status --interval 30 >/dev/null
+  done
   gh pr merge "$branch" --squash --delete-branch --match-head-commit "$(git rev-parse HEAD)"
 }
 

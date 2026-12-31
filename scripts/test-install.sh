@@ -1,12 +1,14 @@
 #!/bin/bash
-# Install every .deb in dist/ on each supported release and run the package's test.sh.
+# Install every .deb in dist/ and run the package's test.sh, on the releases given
+# as arguments or on all supported ones.
 # Failures on Debian testing and unstable only warn: they break without our doing.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if ! ls dist/*.deb >/dev/null 2>&1; then echo "nothing to install"; exit 0; fi
 failed=0
 # Debian's names move to new releases on their own
-for image in debian:{oldstable,stable,testing,unstable}; do
+if [[ $# -eq 0 ]]; then set -- debian:{oldstable,stable,testing,unstable}; fi
+for image; do
   echo "::group::$image"
   rc=0
   # shellcheck disable=SC2016 # expands in the container
@@ -31,6 +33,8 @@ for image in debian:{oldstable,stable,testing,unstable}; do
           fi
         done
         if [ -x "/packages/$name/test.sh" ]; then "/packages/$name/test.sh"; fi
+        # large applications would fill the disk one after the other
+        apt-get purge -y -qq "$name" >/dev/null
       done' || rc=$?
   echo "::endgroup::"
   if [[ $rc == 0 ]]; then
