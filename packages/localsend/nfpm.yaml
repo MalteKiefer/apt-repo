@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: localsend
+version: 1.19.1
+description: Share files to nearby devices
+homepage: https://localsend.org
+license: Apache-2.0

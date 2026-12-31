@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: proton-pass
+version: 1.46.0
+description: Proton Pass password manager
+homepage: https://proton.me/pass
+license: GPL-3.0

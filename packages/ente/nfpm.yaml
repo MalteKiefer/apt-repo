@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: ente
+version: 2.0.1
+description: Ente Photos desktop app
+homepage: https://ente.io
+license: AGPL-3.0

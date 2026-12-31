@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: protonmail-bridge
+version: 3.27.2
+description: Proton Mail Bridge for desktop mail clients
+homepage: https://proton.me/mail/bridge
+license: GPL-3.0

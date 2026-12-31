@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: draw.io
+version: 33.0.9
+description: Diagram editor (diagrams.net desktop)
+homepage: https://www.drawio.com
+license: GPL-3.0
