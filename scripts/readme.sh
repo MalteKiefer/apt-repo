@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 field() { sed -n "s/^$1: *//p" "$2" | head -1; }
+# shellcheck disable=SC2016 # literal backticks for Markdown
 table=$(
   printf '| Package | Version | Description |\n|---|---|---|\n'
   for f in packages/*/nfpm.yaml; do
