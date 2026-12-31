@@ -78,8 +78,13 @@ exec $real "\$@"
 STUB
 chmod +x "$tmp/bin/reprepro"
 fake good 1.0 amd64
+# a capital in the name, as AppFlowy ships it
+mkdir -p "$tmp/pkg/DEBIAN"
+printf 'Package: CamelCase\nVersion: 1.0\nArchitecture: amd64\nMaintainer: t <t@test>\nDescription: t\n' > "$tmp/pkg/DEBIAN/control"
+dpkg-deb --nocheck --root-owner-group -b "$tmp/pkg" "$FAKE/camel_1.0_amd64.deb" >/dev/null
 if server/publish; then echo "a refused package went unnoticed" >&2; exit 1; fi
 reprepro -b "$BASE" -A amd64 list stable web | grep -q ' web 1.0'
 reprepro -b "$BASE" -A amd64 list stable good | grep -q ' good 1.0'
+reprepro -b "$BASE" -A amd64 list stable camelcase | grep -q ' camelcase 1.0'
 [[ -z $(reprepro -b "$BASE" list stable bad) ]]
 echo ok
