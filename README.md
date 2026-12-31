@@ -50,6 +50,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | Package | Version | Description |
 |---|---|---|
 | [`kiefer-repo`](https://github.com/MalteKiefer/apt-repo) | 1.0.0 | APT source and signing key for repo.kiefer-networks.de |
+| [`zen-browser`](https://zen-browser.app) | 1.28b | Firefox based web browser, repackaged from the upstream release |
 <!-- packages:end -->
 
 ## How updates work
@@ -66,9 +67,11 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 1. Create `packages/<name>/nfpm.yaml` ([nfpm reference](https://nfpm.goreleaser.com/docs/configuration/)).
 2. If content has to be downloaded, add an executable `build.sh` next to it and
    check a pinned SHA256.
-3. For automatic updates add an executable `latest` that prints
-   `<version> <sha256>` of the newest upstream release. `build.sh` reads the
-   version from `nfpm.yaml` and the checksum from the file `sha256`.
+3. For automatic updates add an executable `latest` that prints the newest
+   upstream version, then one `sha256sum` line per download. `build.sh` reads
+   the version from `nfpm.yaml` and the checksums from the file `sha256`.
+   For several architectures list them in `arches`; `test.sh` runs after the
+   install in CI.
 4. Raise `version` for every change. The server ignores equal or older versions.
 5. Run `scripts/readme.sh` and open a pull request. Merging it publishes. Each
    release holds all packages.

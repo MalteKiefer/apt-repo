@@ -36,6 +36,9 @@ if GH_EXIT=1 server/publish; then echo "published without attestation" >&2; exit
 server/publish
 reprepro -b "$BASE" list stable | grep -q ' kiefer-repo '
 [[ -f $WEB/kiefer-repo.deb ]]
+for arch in amd64 arm64; do
+  reprepro -b "$BASE" -A "$arch" list stable zen-browser | grep -q ' zen-browser '
+done
 
 # a second run changes nothing
 [[ -z $(server/publish) ]]
