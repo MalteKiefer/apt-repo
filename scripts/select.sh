@@ -18,7 +18,7 @@ case $1 in
     fi
     ;;
   unreleased)
-    tags=$(gh release list --limit 1000 --json tagName --jq '.[].tagName')
+    tags=$(gh release list --exclude-drafts --limit 1000 --json tagName --jq '.[].tagName')
     for name in $(all); do
       version=$(sed -n 's/^version: *//p' "packages/$name/nfpm.yaml")
       grep -qxF "$name-${version//\~/_}" <<< "$tags" || echo "$name"

@@ -4,6 +4,8 @@
 
 ### Added
 
+- `cinny`, `dive`, `espanso`, `grpcurl`, `headscale`, `k9s`, `lan-mouse`, `lapce`, `neo-htop`, `opendeck`, `rocketchat`, `switch-hosts`, `tabularis`, `watchexec-cli`, `windscribe`.
+
 - `rustdesk`, taken over from upstream, and `jdownloader`, a launcher that fetches the program from its vendor.
 - `filen`, `localsend`, `draw.io`, `ente` (Ente Photos), `proton-pass` and `protonmail-bridge`, taken over from upstream; missing dependencies are added to `draw.io`, `ente`, `filen` and `protonmail-bridge`.
 - `zen-browser` 1.28b for amd64 and arm64.

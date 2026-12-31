@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh juanfont/headscale headscale_@_linux_amd64.deb headscale_@_linux_arm64.deb

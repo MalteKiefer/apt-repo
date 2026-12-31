@@ -1,0 +1,9 @@
+#!/bin/bash
+# The release assets have no digest, so read the checksums upstream publishes.
+set -euo pipefail
+base=https://github.com/wagoodman/dive/releases
+version=$(curl -fsSL --proto '=https' -o /dev/null -w '%{url_effective}' "$base/latest")
+version=${version##*/v}
+echo "$version"
+curl -fsSL --proto '=https' --retry 3 "$base/download/v$version/dive_${version}_checksums.txt" |
+  grep -E " dive_${version}_linux_(amd64|arm64)\.deb$"

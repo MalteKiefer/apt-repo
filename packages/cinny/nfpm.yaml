@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: cinny
+version: 5.0.3
+description: Matrix chat client
+homepage: https://cinny.in
+license: AGPL-3.0

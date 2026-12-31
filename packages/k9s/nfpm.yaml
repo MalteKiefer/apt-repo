@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: k9s
+version: 0.60.0
+description: Terminal UI for Kubernetes
+homepage: https://k9scli.io
+license: Apache-2.0

@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: headscale
+version: 0.29.9
+description: Self hosted Tailscale control server
+homepage: https://headscale.net
+license: BSD-3-Clause

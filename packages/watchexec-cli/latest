@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh watchexec/watchexec watchexec-@-x86_64-unknown-linux-gnu.deb watchexec-@-aarch64-unknown-linux-gnu.deb

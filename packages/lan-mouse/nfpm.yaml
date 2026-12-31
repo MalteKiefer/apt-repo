@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: lan-mouse
+version: 0.12.0
+description: Share mouse and keyboard over the network
+homepage: https://github.com/feschber/lan-mouse
+license: GPL-3.0
