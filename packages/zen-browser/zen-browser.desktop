@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Zen Browser
+GenericName=Web Browser
+Exec=zen-browser %u
+Icon=zen-browser
+Categories=Network;WebBrowser;
+MimeType=text/html;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
+StartupWMClass=zen

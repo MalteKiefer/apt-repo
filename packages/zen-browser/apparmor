@@ -1,0 +1,8 @@
+# Ubuntu restricts user namespaces, which the browser sandbox needs.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile zen-browser /opt/zen/{zen,zen-bin} flags=(unconfined) {
+  userns,
+  include if exists <local/zen-browser>
+}

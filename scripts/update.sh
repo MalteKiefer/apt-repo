@@ -1,13 +1,13 @@
 #!/bin/bash
 # Check upstream for new versions. A package takes part if it has an executable
-# packages/<name>/latest that prints "<version> <sha256>".
+# packages/<name>/latest that prints the version, then sha256sum lines.
 #   update.sh        list outdated packages
 #   update.sh --pr   open a pull request per update, merge it when checks pass
 set -euo pipefail
 cd "$(dirname "$0")/.."
 failed=0 merged=0
 
-open_and_merge() { # name version sha256
+open_and_merge() { # name version checksums
   local branch=update/$1-$2
   # an open or rejected update is not proposed again
   [[ -z $(gh pr list --state all --head "$branch" --json number --jq '.[]') ]] || return 0
@@ -30,18 +30,19 @@ for latest in packages/*/latest; do
   [[ -x $latest ]] || continue
   dir=${latest%/latest} name=$(basename "${latest%/latest}")
   if ! out=$("$latest"); then echo "$name: version check failed" >&2; failed=1; continue; fi
-  read -r version sha256 <<< "$out"
+  version=${out%%$'\n'*}
+  sums=${out#*$'\n'}
   # upstream data goes into files and commands: accept plain versions and hashes only
-  if [[ ! $version =~ ^[0-9][0-9A-Za-z.+~]*$ || ! $sha256 =~ ^[0-9a-f]{64}$ ]]; then
+  if [[ ! $version =~ ^[0-9][0-9A-Za-z.+~]*$ ]] || grep -qvE '^[0-9a-f]{64}  [A-Za-z0-9._-]+$' <<< "$sums"; then
     echo "$name: unexpected output" >&2; failed=1; continue
   fi
   current=$(sed -n 's/^version: *//p' "$dir/nfpm.yaml")
-  [[ $version != "$current" && $(printf '%s\n' "$current" "$version" | sort -V | tail -1) == "$version" ]] || continue
+  dpkg --compare-versions "$version" gt "$current" || continue
   echo "$name: $current -> $version"
   if [[ ${1:-} == --pr ]]; then
     # a subshell outside of `if`, so set -e stays active in it
     set +e
-    (set -e; open_and_merge "$name" "$version" "$sha256")
+    (set -e; open_and_merge "$name" "$version" "$sums")
     rc=$?
     set -e
     if [[ $rc == 0 ]]; then merged=1; else failed=1; fi

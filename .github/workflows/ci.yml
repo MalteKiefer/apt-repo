@@ -30,7 +30,7 @@ jobs:
           scripts/install-nfpm.sh "$RUNNER_TEMP/bin"
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: Shellcheck
-        run: shellcheck scripts/*.sh server/publish
+        run: shellcheck scripts/*.sh server/publish packages/*/*.sh packages/*/latest
       - name: Build
         run: scripts/build.sh
       - name: Test publishing
@@ -38,8 +38,10 @@ jobs:
       - name: Install on Debian and Ubuntu
         run: |
           for image in debian:12 debian:13 ubuntu:24.04 ubuntu:26.04; do
-            docker run --rm -v "$PWD/dist:/dist:ro" "$image" \
-              sh -ec 'apt-get update -qq; apt-get install -y -qq /dist/*.deb >/dev/null; apt-config dump >/dev/null'
+            docker run --rm -v "$PWD/dist:/dist:ro" -v "$PWD/packages:/packages:ro" "$image" \
+              sh -ec 'apt-get update -qq
+                      apt-get install -y -qq /dist/*_all.deb /dist/*_amd64.deb >/dev/null
+                      for t in /packages/*/test.sh; do "$t"; done'
           done
       - name: README is current
         run: |
