@@ -1,1 +1,3 @@
 dist/
+# public signing keys (a global *.gpg ignore would drop them)
+!*-keyring.gpg
