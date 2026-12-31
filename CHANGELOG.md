@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Upgrade notes
+
+- **Breaking:** Ubuntu is no longer supported or tested. Only Debian is.
+
 ### Added
 
 - `cinny`, `dive`, `espanso`, `grpcurl`, `headscale`, `k9s`, `lan-mouse`, `lapce`, `neo-htop`, `opendeck`, `rocketchat`, `switch-hosts`, `tabularis`, `watchexec-cli`, `windscribe`.
