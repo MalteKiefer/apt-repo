@@ -63,12 +63,17 @@ for deb in "${debs[@]}"; do
   arch=$(dpkg-deb -f "$deb" Architecture)
   # again from the package itself, and for releases that hold the same file twice
   if stale "$pkg" "$arch" "$new"; then continue; fi
-  # some upstreams put a URL into Source, which reprepro refuses: drop such a field
+  # reprepro reads the control file as written and refuses what dpkg tolerates:
+  # capitals in the package name (dpkg-deb -f hides them) and a URL in Source
+  edit=()
+  raw=$(dpkg-deb -I "$deb" control | sed -n 's/^Package: *//p')
+  if [[ $raw != "$pkg" ]]; then edit+=(-e "s/^Package:.*/Package: $pkg/"); fi
   source=$(dpkg-deb -f "$deb" Source)
-  if [[ -n $source && ! $source =~ ^[a-z0-9][a-z0-9+.-]+( \([^()/]+\))?$ ]]; then
+  if [[ -n $source && ! $source =~ ^[a-z0-9][a-z0-9+.-]+( \([^()/]+\))?$ ]]; then edit+=(-e '/^Source:/d'); fi
+  if ((${#edit[@]})); then
     tree=$(mktemp -d -p "$work")
     dpkg-deb -R "$deb" "$tree"
-    sed -i '/^Source:/d' "$tree/DEBIAN/control"
+    sed -i "${edit[@]}" "$tree/DEBIAN/control"
     dpkg-deb --root-owner-group -Zxz -b "$tree" "$deb" >/dev/null
     rm -rf "$tree"
   fi
