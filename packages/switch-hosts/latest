@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh oldj/SwitchHosts SwitchHosts-@-linux-amd64.deb SwitchHosts-@-linux-arm64.deb

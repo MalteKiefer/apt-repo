@@ -12,13 +12,15 @@ for image in debian:{oldstable,stable,testing,unstable} "${ubuntu[@]/#/ubuntu:}"
   rc=0
   # shellcheck disable=SC2016 # expands in the container
   "${DOCKER:-docker}" run --rm -v "$PWD/dist:/dist:ro,z" -v "$PWD/packages:/packages:ro,z" \
-    "docker.io/library/$image" sh -ec '
+    -e IMAGE="$image" "docker.io/library/$image" sh -ec '
       export DEBIAN_FRONTEND=noninteractive
       apt-get update -qq
       for deb in /dist/*_all.deb /dist/*_amd64.deb; do
         [ -e "$deb" ] || continue
-        apt-get install -y -qq "$deb" >/dev/null
         name=$(dpkg-deb -f "$deb" Package)
+        # releases that lack what a package needs, one image per line
+        if grep -qxF "$IMAGE" "/packages/$name/unsupported" 2>/dev/null; then continue; fi
+        apt-get install -y -qq "$deb" >/dev/null
         # every shipped program must find its libraries
         dpkg -L "$name" | while read -r f; do
           # musl: unused variants of node modules that ship for every C library

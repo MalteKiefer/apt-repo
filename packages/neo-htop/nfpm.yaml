@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: neo-htop
+version: 1.3.0
+description: Graphical system monitor
+homepage: https://github.com/Abdenasser/neohtop
+license: MIT

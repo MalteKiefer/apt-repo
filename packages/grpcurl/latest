@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh fullstorydev/grpcurl grpcurl_@_linux_amd64.deb grpcurl_@_linux_arm64.deb

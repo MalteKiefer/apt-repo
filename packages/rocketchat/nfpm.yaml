@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: rocketchat
+version: 4.20.0
+description: Rocket.Chat desktop client
+homepage: https://rocket.chat
+license: MIT

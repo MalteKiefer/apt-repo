@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: lapce
+version: 0.4.6
+description: Code editor
+homepage: https://lapce.dev
+license: Apache-2.0

@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh RocketChat/Rocket.Chat.Electron rocketchat-@-linux-amd64.deb
