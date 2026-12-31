@@ -1,0 +1,9 @@
+#!/bin/bash
+# The desktop app shares its repository with other products: take the newest desktop-v* release.
+set -euo pipefail
+release=$(gh api 'repos/bitwarden/clients/releases?per_page=100' \
+  --jq '[.[] | select((.tag_name | startswith("desktop-v")) and (.prerelease or .draft | not))][0]')
+version=$(jq -er '.tag_name | ltrimstr("desktop-v")' <<< "$release")
+echo "$version"
+jq -er --arg file "oss-Bitwarden-$version-amd64.deb" \
+  '.assets[] | select(.name == $file) | "\(.digest | ltrimstr("sha256:"))  \(.name)"' <<< "$release"

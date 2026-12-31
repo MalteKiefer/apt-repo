@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: pulsar
+version: 1.133.1
+description: Code editor
+homepage: https://pulsar-edit.dev
+license: MIT

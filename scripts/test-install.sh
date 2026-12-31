@@ -16,7 +16,9 @@ for image; do
     -e IMAGE="$image" "docker.io/library/$image" sh -ec '
       export DEBIAN_FRONTEND=noninteractive
       apt-get update -qq
-      for deb in /dist/*_all.deb /dist/*_amd64.deb; do
+      # every desktop has this directory; without it xdg-desktop-menu fails in postinst
+    mkdir -p /usr/share/desktop-directories
+    for deb in /dist/*_all.deb /dist/*_amd64.deb; do
         [ -e "$deb" ] || continue
         name=$(dpkg-deb -f "$deb" Package)
         # releases that lack what a package needs, one image per line

@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh open-webui/desktop open-webui_amd64.deb open-webui_arm64.deb

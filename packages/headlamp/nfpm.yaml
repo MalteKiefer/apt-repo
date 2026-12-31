@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: headlamp
+version: 0.47.0
+description: Kubernetes web UI as desktop app
+homepage: https://headlamp.dev
+license: Apache-2.0

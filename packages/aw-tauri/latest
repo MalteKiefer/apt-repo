@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh activitywatch/activitywatch activitywatch-tauri-v@-linux-x86_64.deb activitywatch-tauri-v@-linux-aarch64.deb

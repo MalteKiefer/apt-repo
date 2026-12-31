@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: tidal-hifi
+version: 9.1.0
+description: Tidal web player as desktop app
+homepage: https://github.com/Mastermindzh/tidal-hifi
+license: MIT
