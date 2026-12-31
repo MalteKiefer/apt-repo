@@ -22,4 +22,5 @@
 
 ### Fixed
 
+- The server publishes packages whose `Source` field holds a URL, and one refused package no longer blocks the others.
 - The server publishes every architecture of a package, not only the first.

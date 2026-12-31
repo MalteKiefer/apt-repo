@@ -9,10 +9,11 @@ export BASE=$tmp/base WEB=$tmp/web FAKE=$tmp/releases LOG=$tmp/downloads
 mkdir -p "$BASE/conf" "$WEB" "$FAKE" "$tmp/bin"
 printf 'Codename: stable\nArchitectures: amd64 arm64\nComponents: main\n' > "$BASE/conf/distributions"
 
-fake() { # name version arch
+fake() { # name version arch [extra control line]
   mkdir -p "$tmp/pkg/DEBIAN"
-  printf 'Package: %s\nVersion: %s\nArchitecture: %s\nMaintainer: t <t@test>\nDescription: t\n' "$@" \
+  printf 'Package: %s\nVersion: %s\nArchitecture: %s\nMaintainer: t <t@test>\nDescription: t\n' "$1" "$2" "$3" \
     > "$tmp/pkg/DEBIAN/control"
+  if [[ -n ${4:-} ]]; then sed -i "1a $4" "$tmp/pkg/DEBIAN/control"; fi
   dpkg-deb --root-owner-group -b "$tmp/pkg" "$FAKE/${1}_${2}_$3.deb" >/dev/null
 }
 fake kiefer-repo 1.0.0 all
@@ -65,4 +66,20 @@ fake tool 1.0b amd64
 server/publish
 [[ $(<"$LOG") == tool_1.2b_amd64.deb ]]
 reprepro -b "$BASE" -A amd64 list stable tool | grep -q ' tool 1.2b'
+# a URL in Source is dropped; a package reprepro refuses fails the run alone
+fake web 1.0 amd64 "Source: https://example.org"
+fake bad 1.0 amd64
+# make reprepro refuse exactly this one
+real=$(command -v reprepro)
+cat > "$tmp/bin/reprepro" <<STUB
+#!/bin/bash
+if [[ "\$*" == *includedeb*bad_* ]]; then exit 1; fi
+exec $real "\$@"
+STUB
+chmod +x "$tmp/bin/reprepro"
+fake good 1.0 amd64
+if server/publish; then echo "a refused package went unnoticed" >&2; exit 1; fi
+reprepro -b "$BASE" -A amd64 list stable web | grep -q ' web 1.0'
+reprepro -b "$BASE" -A amd64 list stable good | grep -q ' good 1.0'
+[[ -z $(reprepro -b "$BASE" list stable bad) ]]
 echo ok
