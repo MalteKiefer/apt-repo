@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=JDownloader 2
+Exec=jdownloader %U
+Icon=folder-download
+Categories=Network;FileTransfer;
+Terminal=false

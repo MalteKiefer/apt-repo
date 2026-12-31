@@ -1,0 +1,16 @@
+name: jdownloader
+arch: all
+version: 1.0.0
+maintainer: Kiefer Networks <apt@kiefer-networks.de>
+description: Launcher for JDownloader 2, downloads the program from its vendor on first start
+homepage: https://jdownloader.org
+section: net
+priority: optional
+depends: [default-jre, curl]
+contents:
+  - src: ./jdownloader
+    dst: /usr/bin/jdownloader
+    file_info: {mode: 0755}
+  - src: ./jdownloader.desktop
+    dst: /usr/share/applications/jdownloader.desktop
+    file_info: {mode: 0644}

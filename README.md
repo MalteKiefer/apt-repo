@@ -58,10 +58,13 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 |---|---|---|
 | [`draw.io`](https://www.drawio.com) | 33.0.9 | Diagram editor (diagrams.net desktop) |
 | [`ente`](https://ente.io) | 2.0.1 | Ente Photos desktop app |
+| [`filen`](https://filen.io) | 3.0.55 | Filen encrypted cloud storage desktop client |
+| [`jdownloader`](https://jdownloader.org) | 1.0.0 | Launcher for JDownloader 2, downloads the program from its vendor on first start |
 | [`kiefer-repo`](https://github.com/MalteKiefer/apt-repo) | 1.0.0 | APT source and signing key for repo.kiefer-networks.de |
 | [`localsend`](https://localsend.org) | 1.19.1 | Share files to nearby devices |
 | [`proton-pass`](https://proton.me/pass) | 1.46.0 | Proton Pass password manager |
 | [`protonmail-bridge`](https://proton.me/mail/bridge) | 3.27.2 | Proton Mail Bridge for desktop mail clients |
+| [`rustdesk`](https://rustdesk.com) | 1.5.5 | Remote desktop client and server, installs a background service |
 | [`zen-browser`](https://zen-browser.app) | 1.28b | Firefox based web browser, repackaged from the upstream release |
 <!-- packages:end -->
 

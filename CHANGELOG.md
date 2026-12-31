@@ -4,7 +4,8 @@
 
 ### Added
 
-- `localsend`, `draw.io`, `ente` (Ente Photos), `proton-pass` and `protonmail-bridge`, taken over from upstream; missing dependencies are added to `draw.io`, `ente` and `protonmail-bridge`.
+- `rustdesk`, taken over from upstream, and `jdownloader`, a launcher that fetches the program from its vendor.
+- `filen`, `localsend`, `draw.io`, `ente` (Ente Photos), `proton-pass` and `protonmail-bridge`, taken over from upstream; missing dependencies are added to `draw.io`, `ente`, `filen` and `protonmail-bridge`.
 - `zen-browser` 1.28b for amd64 and arm64.
 - `kiefer-repo` 1.0.0: APT source, signing key and unattended-upgrades origin.
 - Release workflow with build provenance, and the server side publish timer.

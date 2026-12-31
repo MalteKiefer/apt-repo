@@ -1,0 +1,12 @@
+#!/bin/sh
+# JDownloader may not be redistributed, so it is fetched from the vendor on the
+# first start. It then updates itself in the user's data directory.
+set -eu
+dir=${XDG_DATA_HOME:-$HOME/.local/share}/jdownloader
+mkdir -p "$dir"
+if [ ! -f "$dir/JDownloader.jar" ]; then
+  curl -fL --proto '=https' -o "$dir/JDownloader.jar.part" https://installer.jdownloader.org/JDownloader.jar
+  mv "$dir/JDownloader.jar.part" "$dir/JDownloader.jar"
+fi
+cd "$dir"
+exec java -jar JDownloader.jar "$@"
