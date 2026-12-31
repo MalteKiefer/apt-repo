@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh rustdesk/rustdesk rustdesk-@-x86_64.deb rustdesk-@-aarch64.deb

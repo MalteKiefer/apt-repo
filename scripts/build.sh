@@ -14,8 +14,9 @@ for name in "$@"; do
     if [[ -f arches ]]; then arches=$(<arches); fi
     for ARCH in $arches; do
       export ARCH
-      if [[ -x build.sh ]]; then ./build.sh; fi
-      nfpm package --packager deb --target "$out/"
+      if [[ -x build.sh ]]; then OUT=$out ./build.sh; fi
+      # without "contents" build.sh delivers a finished .deb itself
+      if grep -q '^contents:' nfpm.yaml; then nfpm package --packager deb --target "$out/"; fi
     done
   )
 done

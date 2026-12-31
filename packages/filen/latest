@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh FilenCloudDienste/filen-desktop Filen_linux_amd64.deb Filen_linux_arm64.deb

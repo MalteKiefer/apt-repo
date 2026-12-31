@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: rustdesk
+version: 1.5.5
+description: Remote desktop client and server, installs a background service
+homepage: https://rustdesk.com
+license: AGPL-3.0

@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: filen
+version: 3.0.55
+description: Filen encrypted cloud storage desktop client
+homepage: https://filen.io
+license: AGPL-3.0

@@ -56,7 +56,15 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 <!-- packages:start -->
 | Package | Version | Description |
 |---|---|---|
+| [`draw.io`](https://www.drawio.com) | 33.0.9 | Diagram editor (diagrams.net desktop) |
+| [`ente`](https://ente.io) | 2.0.1 | Ente Photos desktop app |
+| [`filen`](https://filen.io) | 3.0.55 | Filen encrypted cloud storage desktop client |
+| [`jdownloader`](https://jdownloader.org) | 1.0.0 | Launcher for JDownloader 2, downloads the program from its vendor on first start |
 | [`kiefer-repo`](https://github.com/MalteKiefer/apt-repo) | 1.0.0 | APT source and signing key for repo.kiefer-networks.de |
+| [`localsend`](https://localsend.org) | 1.19.1 | Share files to nearby devices |
+| [`proton-pass`](https://proton.me/pass) | 1.46.0 | Proton Pass password manager |
+| [`protonmail-bridge`](https://proton.me/mail/bridge) | 3.27.2 | Proton Mail Bridge for desktop mail clients |
+| [`rustdesk`](https://rustdesk.com) | 1.5.5 | Remote desktop client and server, installs a background service |
 | [`zen-browser`](https://zen-browser.app) | 1.28b | Firefox based web browser, repackaged from the upstream release |
 <!-- packages:end -->
 
@@ -73,7 +81,10 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 
 1. Create `packages/<name>/nfpm.yaml` ([nfpm reference](https://nfpm.goreleaser.com/docs/configuration/)).
 2. If content has to be downloaded, add an executable `build.sh` next to it and
-   check a pinned SHA256.
+   check a pinned SHA256. If upstream already ships a good `.deb`, leave out
+   `contents` in `nfpm.yaml` and call `scripts/upstream-deb.sh <url>`, which
+   takes it over. `name` must be the package name inside the `.deb`. Missing
+   dependencies go into the file `extra-depends`.
 3. For automatic updates add an executable `latest` that prints the newest
    upstream version, then one `sha256sum` line per download. `build.sh` reads
    the version from `nfpm.yaml` and the checksums from the file `sha256`.

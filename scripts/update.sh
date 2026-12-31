@@ -65,7 +65,7 @@ for latest in packages/*/latest; do
   version=${out%%$'\n'*}
   sums=${out#*$'\n'}
   # upstream data goes into files and commands: accept plain versions and hashes only
-  if [[ ! $version =~ ^[0-9][0-9A-Za-z.+~]*$ ]] || grep -qvE '^[0-9a-f]{64}  [A-Za-z0-9._-]+$' <<< "$sums"; then
+  if [[ ! $version =~ ^[0-9][0-9A-Za-z.+~]*$ ]] || grep -qvE '^([0-9a-f]{64}|[0-9a-f]{128})  [A-Za-z0-9._+-]+$' <<< "$sums"; then
     echo "$name: unexpected output" >&2; failed=1; continue
   fi
   current=$(sed -n 's/^version: *//p' "$dir/nfpm.yaml")

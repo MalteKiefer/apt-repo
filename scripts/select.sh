@@ -8,7 +8,7 @@ all() { for d in packages/*/; do basename "$d"; done; }
 case $1 in
   changed)
     files=$(git diff --name-only "$2...HEAD")
-    if grep -qE '^(scripts/(build|install-nfpm|test-install)\.sh|\.github/workflows/ci\.yml|ubuntu-releases)$' <<< "$files"; then
+    if grep -qE '^(scripts/(build|install-nfpm|test-install|upstream-deb)\.sh|\.github/workflows/ci\.yml|ubuntu-releases)$' <<< "$files"; then
       all
     else
       sed -n 's|^packages/\([^/]*\)/.*|\1|p' <<< "$files" | sort -u |

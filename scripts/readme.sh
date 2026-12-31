@@ -1,6 +1,7 @@
 #!/bin/bash
 # Rewrite the package table in README.md from packages/*/nfpm.yaml.
 set -euo pipefail
+export LC_ALL=C # same package order on every machine
 cd "$(dirname "$0")/.."
 field() { sed -n "s/^$1: *//p" "$2" | head -1; }
 # shellcheck disable=SC2016 # literal backticks for Markdown

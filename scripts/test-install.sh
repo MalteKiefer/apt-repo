@@ -19,6 +19,16 @@ for image in debian:{oldstable,stable,testing,unstable} "${ubuntu[@]/#/ubuntu:}"
         [ -e "$deb" ] || continue
         apt-get install -y -qq "$deb" >/dev/null
         name=$(dpkg-deb -f "$deb" Package)
+        # every shipped program must find its libraries
+        dpkg -L "$name" | while read -r f; do
+          # musl: unused variants of node modules that ship for every C library
+          case $f in *.so|*.so.*|*musl*) continue ;; esac
+          [ -f "$f" ] && [ -x "$f" ] && [ ! -L "$f" ] && [ "$(head -c4 "$f" | tail -c3 | tr -d "\0")" = ELF ] || continue
+          if LD_LIBRARY_PATH=$(dirname "$f") ldd "$f" 2>/dev/null | grep "not found" >/tmp/missing; then
+            echo "$f: $(cat /tmp/missing)" >&2
+            exit 1
+          fi
+        done
         if [ -x "/packages/$name/test.sh" ]; then "/packages/$name/test.sh"; fi
       done' || rc=$?
   echo "::endgroup::"

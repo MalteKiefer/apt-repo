@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh localsend/localsend LocalSend-@-linux-x86-64.deb LocalSend-@-linux-arm-64.deb

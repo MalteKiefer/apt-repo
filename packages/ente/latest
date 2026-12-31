@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh ente/photos-desktop ente-@-amd64.deb ente-@-arm64.deb
