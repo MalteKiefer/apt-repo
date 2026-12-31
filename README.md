@@ -123,6 +123,10 @@ sudo systemctl enable --now aptrepo-publish.timer
 If `/srv/apt` is its own volume, create `/srv/apt/tmp` (owner `aptrepo`) and
 install `server/aptrepo-publish.service.volume.conf` as a drop-in.
 
+Caddy site: `server/Caddyfile.repo`. Install `server/traffic-limit` as
+`/usr/local/bin/repo-traffic-limit` with its service and timer: an address that
+pulls more than 20 GB in 24 hours gets HTTP 429 until it drops below.
+
 Publish now: `sudo systemctl start aptrepo-publish`. Log: `journalctl -u aptrepo-publish`.
 
 The signing key expires at the end of 2029. Extend or replace it before that and
