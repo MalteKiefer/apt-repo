@@ -120,6 +120,9 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now aptrepo-publish.timer
 ```
 
+If `/srv/apt` is its own volume, create `/srv/apt/tmp` (owner `aptrepo`) and
+install `server/aptrepo-publish.service.volume.conf` as a drop-in.
+
 Publish now: `sudo systemctl start aptrepo-publish`. Log: `journalctl -u aptrepo-publish`.
 
 The signing key expires at the end of 2029. Extend or replace it before that and

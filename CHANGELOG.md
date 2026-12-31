@@ -19,6 +19,8 @@
 
 ### Changed
 
+- One CI install job per Debian release and one release job per package.
+- The server accepts packages up to 2 GB and can use a separate volume.
 - The update check follows new and expired Ubuntu LTS releases.
 - Install tests on Debian oldstable, stable, testing, unstable and Ubuntu 22.04, 24.04, 26.04.
 - Only changed packages are built, one release per package version.
