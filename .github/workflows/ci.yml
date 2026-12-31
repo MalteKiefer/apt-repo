@@ -42,7 +42,7 @@ jobs:
           scripts/build.sh $names
       - name: Test publishing
         run: scripts/test-publish.sh
-      - name: Install on Debian and Ubuntu
+      - name: Install on Debian
         run: scripts/test-install.sh
       - name: README is current
         run: |

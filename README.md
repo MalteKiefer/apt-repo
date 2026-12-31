@@ -6,17 +6,10 @@
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/MalteKiefer/apt-repo/badge)](https://securityscorecards.dev/viewer/?uri=github.com/MalteKiefer/apt-repo)
 
 Signed APT repository at `https://repo.kiefer-networks.de/apt`, suite `stable`,
-for Debian and Ubuntu (amd64, arm64).
+for Debian (amd64, arm64). Ubuntu is not supported.
 
-One suite serves all releases. CI installs the packages (amd64) on:
-
-| Distribution | Releases |
-|---|---|
-| Debian | oldstable, stable, testing and unstable (the last two only warn) |
-| Ubuntu | 22.04, 24.04, 26.04 LTS |
-
-This is a personal packaging project. It is not affiliated with or endorsed by
-Debian, Ubuntu or any software vendor.
+One suite serves all releases. CI installs the packages (amd64) on Debian
+oldstable, stable, testing and unstable; the last two only warn.
 
 ## Set up a machine
 
@@ -83,13 +76,12 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`zen-browser`](https://zen-browser.app) | 1.28b | Firefox based web browser, repackaged from the upstream release |
 <!-- packages:end -->
 
-Not installable on every release: `switch-hosts` needs Debian 13 or Ubuntu
-24.04 and later, `espanso` is not available for Ubuntu 22.04.
+Not installable on every release: `switch-hosts` needs Debian 13 or later.
 
 ## How updates work
 
 1. `update-check.yml` runs every 6 hours and opens a pull request per new
-   upstream version and when the supported Ubuntu LTS releases change.
+   upstream version.
 2. The same run waits for CI and CodeQL, merges and starts `release.yml`. A
    failure opens an issue.
 3. The server picks up the release within the hour.

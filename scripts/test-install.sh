@@ -5,9 +5,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 if ! ls dist/*.deb >/dev/null 2>&1; then echo "nothing to install"; exit 0; fi
 failed=0
-# Debian's names move to new releases on their own, the Ubuntu list is kept by update.sh
-mapfile -t ubuntu < ubuntu-releases
-for image in debian:{oldstable,stable,testing,unstable} "${ubuntu[@]/#/ubuntu:}"; do
+# Debian's names move to new releases on their own
+for image in debian:{oldstable,stable,testing,unstable}; do
   echo "::group::$image"
   rc=0
   # shellcheck disable=SC2016 # expands in the container

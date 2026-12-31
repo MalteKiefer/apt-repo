@@ -1,5 +1,5 @@
 #!/bin/bash
-# Check for new Ubuntu LTS releases and new upstream versions. A package takes part if it has an executable
+# Check for new upstream versions. A package takes part if it has an executable
 # packages/<name>/latest that prints the version, then sha256sum lines.
 #   update.sh        list outdated packages
 #   update.sh --pr   open a pull request per update, merge it when checks pass
@@ -32,9 +32,6 @@ bump() { # name version checksums
   printf '%s\n' "$3" > "packages/$1/sha256"
 }
 
-# shellcheck disable=SC2317,SC2329 # called through try
-set_ubuntu() { printf '%s\n' "$1" > ubuntu-releases; }
-
 # run propose and record the result, without stopping the other updates
 try() {
   [[ $mode == --pr ]] || return 0
@@ -48,15 +45,6 @@ try() {
 }
 
 mode=${1:-}
-
-if ! releases=$(scripts/ubuntu-lts.sh); then
-  failed=1
-elif [[ $releases != "$(<ubuntu-releases)" ]]; then
-  list=${releases//$'\n'/ }
-  echo "ubuntu: $list"
-  try "update/ubuntu-${list// /-}" "Test on Ubuntu $list" \
-    "The supported Ubuntu LTS releases changed." set_ubuntu "$releases"
-fi
 
 for latest in packages/*/latest; do
   [[ -x $latest ]] || continue
