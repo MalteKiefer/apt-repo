@@ -19,12 +19,24 @@ sudo apt install ./kiefer-repo.deb
 sudo apt update
 ```
 
-The first download is trusted through HTTPS only. To check it, compare the key
-fingerprint in [SECURITY.md](SECURITY.md) with:
+### Verify the signing key
+
+The first download is trusted through HTTPS only. Compare the fingerprint of the
+installed key:
 
 ```sh
-gpg --show-keys /usr/share/keyrings/kiefer-archive-keyring.gpg
+gpg --show-keys --with-fingerprint /usr/share/keyrings/kiefer-archive-keyring.gpg
 ```
+
+It must be:
+
+```
+FD44 7A5E B5B1 CA66 2A0C  8CA5 5510 D406 EA92 07F8
+```
+
+Kiefer Networks APT Repository `<apt@kiefer-networks.de>`, ed25519, expires
+2029-12-30. The public key is also at
+<https://repo.kiefer-networks.de/kiefer.gpg>.
 
 Automatic updates need `unattended-upgrades` to be enabled:
 
