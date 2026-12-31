@@ -1,0 +1,45 @@
+#!/bin/bash
+# Publish the packages of the latest GitHub release into the signed apt repository.
+# Only packages with a provenance attestation from release.yml on main are added.
+set -euo pipefail
+umask 022
+repo=MalteKiefer/apt-repo
+base=${BASE:-/var/lib/aptrepo/reprepro}
+web=${WEB:-/srv/apt/public}
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+fetch() { curl -fsSL --proto '=https' --retry 3 --max-filesize 500000000 "$@"; }
+asset() { jq -er --arg n "$1" '.assets[] | select(.name == $n).browser_download_url' "$work/release.json"; }
+
+status=$(curl -sS --proto '=https' -o "$work/release.json" -w '%{http_code}' \
+  "https://api.github.com/repos/$repo/releases/latest")
+if [[ $status == 404 ]]; then echo "no release yet"; exit 0; fi
+if [[ $status != 200 ]]; then echo "GitHub API: HTTP $status" >&2; exit 1; fi
+
+fetch -o "$work/attestations.jsonl" "$(asset attestations.jsonl)"
+names=$(jq -r '.assets[].name | select(endswith(".deb"))' "$work/release.json")
+
+# verify everything before the repository changes
+for name in $names; do
+  [[ $name =~ ^[a-z0-9][A-Za-z0-9+.~_-]*\.deb$ ]] || { echo "bad asset name: $name" >&2; exit 1; }
+  fetch -o "$work/$name" "$(asset "$name")"
+  gh attestation verify "$work/$name" --repo "$repo" \
+    --bundle "$work/attestations.jsonl" \
+    --signer-workflow "$repo/.github/workflows/release.yml" \
+    --source-ref refs/heads/main \
+    --deny-self-hosted-runners >/dev/null
+done
+
+for name in $names; do
+  deb=$work/$name
+  pkg=$(dpkg-deb -f "$deb" Package)
+  new=$(dpkg-deb -f "$deb" Version)
+  old=$(reprepro -b "$base" list stable "$pkg" | awk 'NR == 1 {print $3}')
+  # equal or older: keep what is published, so an old release cannot downgrade
+  if [[ -n $old ]] && dpkg --compare-versions "$new" le "$old"; then continue; fi
+  reprepro -b "$base" -S admin -P optional includedeb stable "$deb"
+  # stable URL to set up a new machine
+  if [[ $pkg == kiefer-repo ]]; then install -m 644 "$deb" "$web/kiefer-repo.deb"; fi
+  echo "published $pkg $new"
+done

@@ -1,0 +1,18 @@
+#!/bin/bash
+# Rewrite the package table in README.md from packages/*/nfpm.yaml.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+field() { sed -n "s/^$1: *//p" "$2" | head -1; }
+# shellcheck disable=SC2016 # literal backticks for Markdown
+table=$(
+  printf '| Package | Version | Description |\n|---|---|---|\n'
+  for f in packages/*/nfpm.yaml; do
+    printf '| [`%s`](%s) | %s | %s |\n' \
+      "$(field name "$f")" "$(field homepage "$f")" "$(field version "$f")" "$(field description "$f")"
+  done
+)
+TABLE=$table awk '
+  /<!-- packages:start -->/ { print; print ENVIRON["TABLE"]; skip = 1 }
+  /<!-- packages:end -->/ { skip = 0 }
+  !skip' README.md > README.tmp
+mv README.tmp README.md

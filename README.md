@@ -1,2 +1,80 @@
 # apt-repo
-Signed APT repository at repo.kiefer-networks.de
+
+[![CI](https://github.com/MalteKiefer/apt-repo/actions/workflows/ci.yml/badge.svg)](https://github.com/MalteKiefer/apt-repo/actions/workflows/ci.yml)
+[![Release](https://github.com/MalteKiefer/apt-repo/actions/workflows/release.yml/badge.svg)](https://github.com/MalteKiefer/apt-repo/actions/workflows/release.yml)
+[![Update check](https://github.com/MalteKiefer/apt-repo/actions/workflows/update-check.yml/badge.svg)](https://github.com/MalteKiefer/apt-repo/actions/workflows/update-check.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/MalteKiefer/apt-repo/badge)](https://securityscorecards.dev/viewer/?uri=github.com/MalteKiefer/apt-repo)
+
+Signed APT repository at `https://repo.kiefer-networks.de/apt`, suite `stable`,
+for Debian and Ubuntu (amd64, arm64).
+
+This is a personal packaging project. It is not affiliated with or endorsed by
+Debian, Ubuntu or any software vendor.
+
+## Set up a machine
+
+```sh
+curl -fsSLO https://repo.kiefer-networks.de/kiefer-repo.deb
+sudo apt install ./kiefer-repo.deb
+sudo apt update
+```
+
+The first download is trusted through HTTPS only. To check it, compare the key
+fingerprint in [SECURITY.md](SECURITY.md) with:
+
+```sh
+gpg --show-keys /usr/share/keyrings/kiefer-archive-keyring.gpg
+```
+
+Automatic updates need `unattended-upgrades` to be enabled:
+
+```sh
+sudo dpkg-reconfigure -plow unattended-upgrades
+```
+
+## Packages
+
+<!-- packages:start -->
+| Package | Version | Description |
+|---|---|---|
+| [`kiefer-repo`](https://github.com/MalteKiefer/apt-repo) | 1.0.0 | APT source and signing key for repo.kiefer-networks.de |
+<!-- packages:end -->
+
+## How updates work
+
+1. `update-check.yml` runs every 6 hours and opens a pull request per new
+   upstream version.
+2. The same run waits for CI and CodeQL, merges and starts `release.yml`. A
+   failure opens an issue.
+3. The server picks up the release within the hour.
+4. Machines install it through `unattended-upgrades`.
+
+## Add a package
+
+1. Create `packages/<name>/nfpm.yaml` ([nfpm reference](https://nfpm.goreleaser.com/docs/configuration/)).
+2. If content has to be downloaded, add an executable `build.sh` next to it and
+   check a pinned SHA256.
+3. For automatic updates add an executable `latest` that prints
+   `<version> <sha256>` of the newest upstream release. `build.sh` reads the
+   version from `nfpm.yaml` and the checksum from the file `sha256`.
+4. Raise `version` for every change. The server ignores equal or older versions.
+5. Run `scripts/readme.sh` and open a pull request. Merging it publishes. Each
+   release holds all packages.
+
+## Server
+
+Debian with `reprepro`, `gh` (from cli.github.com, needs `gh attestation`), `jq`
+and Caddy. Repository user `aptrepo`, web root `/srv/apt/public`, reprepro base
+`/var/lib/aptrepo/reprepro`. CI has no access to the server.
+
+```sh
+sudo install -m 755 server/publish /usr/local/bin/aptrepo-publish
+sudo install -m 644 server/aptrepo-publish.service server/aptrepo-publish.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now aptrepo-publish.timer
+```
+
+Publish now: `sudo systemctl start aptrepo-publish`. Log: `journalctl -u aptrepo-publish`.
+
+The signing key expires at the end of 2029. Extend or replace it before that and
+release a new `kiefer-repo` version.
