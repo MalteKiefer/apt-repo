@@ -1,0 +1,34 @@
+#!/bin/bash
+# Install every .deb in dist/ on each supported release and run the package's test.sh.
+# Failures on Debian testing and unstable only warn: they break without our doing.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if ! ls dist/*.deb >/dev/null 2>&1; then echo "nothing to install"; exit 0; fi
+failed=0
+# Debian's names move to new releases on their own, the Ubuntu list is kept by update.sh
+mapfile -t ubuntu < ubuntu-releases
+for image in debian:{oldstable,stable,testing,unstable} "${ubuntu[@]/#/ubuntu:}"; do
+  echo "::group::$image"
+  rc=0
+  # shellcheck disable=SC2016 # expands in the container
+  "${DOCKER:-docker}" run --rm -v "$PWD/dist:/dist:ro,z" -v "$PWD/packages:/packages:ro,z" \
+    "docker.io/library/$image" sh -ec '
+      export DEBIAN_FRONTEND=noninteractive
+      apt-get update -qq
+      for deb in /dist/*_all.deb /dist/*_amd64.deb; do
+        [ -e "$deb" ] || continue
+        apt-get install -y -qq "$deb" >/dev/null
+        name=$(dpkg-deb -f "$deb" Package)
+        if [ -x "/packages/$name/test.sh" ]; then "/packages/$name/test.sh"; fi
+      done' || rc=$?
+  echo "::endgroup::"
+  if [[ $rc == 0 ]]; then
+    echo "ok $image"
+  elif [[ $image == debian:testing || $image == debian:unstable ]]; then
+    echo "::warning::install failed on $image"
+  else
+    echo "::error::install failed on $image"
+    failed=1
+  fi
+done
+exit "$failed"

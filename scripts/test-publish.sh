@@ -1,12 +1,23 @@
 #!/bin/bash
-# Run server/publish against dist/ with curl and gh stubbed and a throwaway repository.
+# Run server/publish against small fake packages with curl and gh stubbed and a
+# throwaway repository.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-export BASE=$tmp/base WEB=$tmp/web DIST=$PWD/dist
-mkdir -p "$BASE/conf" "$WEB" "$tmp/bin"
+export BASE=$tmp/base WEB=$tmp/web FAKE=$tmp/releases LOG=$tmp/downloads
+mkdir -p "$BASE/conf" "$WEB" "$FAKE" "$tmp/bin"
 printf 'Codename: stable\nArchitectures: amd64 arm64\nComponents: main\n' > "$BASE/conf/distributions"
+
+fake() { # name version arch
+  mkdir -p "$tmp/pkg/DEBIAN"
+  printf 'Package: %s\nVersion: %s\nArchitecture: %s\nMaintainer: t <t@test>\nDescription: t\n' "$@" \
+    > "$tmp/pkg/DEBIAN/control"
+  dpkg-deb --root-owner-group -b "$tmp/pkg" "$FAKE/${1}_${2}_$3.deb" >/dev/null
+}
+fake kiefer-repo 1.0.0 all
+fake tool 1.1b amd64
+fake tool 1.1b arm64
 
 cat > "$tmp/bin/curl" <<'STUB'
 #!/bin/bash
@@ -14,13 +25,16 @@ while [[ $# -gt 0 ]]; do
   case $1 in -o) out=$2; shift ;; -w) code=1 ;; https://*) url=$1 ;; esac
   shift
 done
-if [[ $url == */releases/latest ]]; then
-  (cd "$DIST" && printf '%s\n' *.deb attestations.jsonl) |
-    jq -R '{name: ., browser_download_url: ("https://test/" + .)}' | jq -s '{assets: .}' > "$out"
+if [[ $url == */releases\?* ]]; then
+  (cd "$FAKE" && printf '%s\n' *.deb) | jq -R '{tag_name: ., assets: [
+      {name: ., browser_download_url: ("https://test/" + .)},
+      {name: "attestations.jsonl", browser_download_url: "https://test/attestations.jsonl"}]}' |
+    jq -s . > "$out"
 elif [[ $url == */attestations.jsonl ]]; then
   : > "$out"
 else
-  cp "$DIST/${url##*/}" "$out"
+  echo "${url##*/}" >> "$LOG"
+  cp "$FAKE/${url##*/}" "$out"
 fi
 if [[ ${code:-} ]]; then printf 200; fi
 STUB
@@ -37,9 +51,18 @@ server/publish
 reprepro -b "$BASE" list stable | grep -q ' kiefer-repo '
 [[ -f $WEB/kiefer-repo.deb ]]
 for arch in amd64 arm64; do
-  reprepro -b "$BASE" -A "$arch" list stable zen-browser | grep -q ' zen-browser '
+  reprepro -b "$BASE" -A "$arch" list stable tool | grep -q ' tool 1.1b'
 done
 
-# a second run changes nothing
+# a second run downloads and changes nothing
+: > "$LOG"
 [[ -z $(server/publish) ]]
+[[ ! -s $LOG ]]
+
+# only the new version is downloaded, an older one never
+fake tool 1.2b amd64
+fake tool 1.0b amd64
+server/publish
+[[ $(<"$LOG") == tool_1.2b_amd64.deb ]]
+reprepro -b "$BASE" -A amd64 list stable tool | grep -q ' tool 1.2b'
 echo ok

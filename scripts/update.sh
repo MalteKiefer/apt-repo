@@ -1,5 +1,5 @@
 #!/bin/bash
-# Check upstream for new versions. A package takes part if it has an executable
+# Check for new Ubuntu LTS releases and new upstream versions. A package takes part if it has an executable
 # packages/<name>/latest that prints the version, then sha256sum lines.
 #   update.sh        list outdated packages
 #   update.sh --pr   open a pull request per update, merge it when checks pass
@@ -7,17 +7,17 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 failed=0 merged=0
 
-open_and_merge() { # name version checksums
-  local branch=update/$1-$2
+propose() { # branch title body command...: run the command, then PR, test and merge
+  local branch=$1 title=$2 body=$3
+  shift 3
   # an open or rejected update is not proposed again
   [[ -z $(gh pr list --state all --head "$branch" --json number --jq '.[]') ]] || return 0
   git switch -qc "$branch" origin/main
-  sed -i "s/^version: .*/version: $2/" "packages/$1/nfpm.yaml"
-  printf '%s\n' "$3" > "packages/$1/sha256"
+  "$@"
   scripts/readme.sh
-  git commit -qam "Update $1 to $2"
+  git commit -qam "$title"
   git push -q origin "$branch"
-  gh pr create --head "$branch" --title "Update $1 to $2" --body "Upstream released $1 $2."
+  gh pr create --head "$branch" --title "$title" --body "$body"
   # pushes made with GITHUB_TOKEN start no workflows, so start them by hand
   gh workflow run ci.yml --ref "$branch"
   gh workflow run codeql.yml --ref "$branch"
@@ -25,6 +25,38 @@ open_and_merge() { # name version checksums
   gh pr checks "$branch" --watch --required --fail-fast
   gh pr merge "$branch" --squash --delete-branch --match-head-commit "$(git rev-parse HEAD)"
 }
+
+# shellcheck disable=SC2317,SC2329 # called through try
+bump() { # name version checksums
+  sed -i "s/^version: .*/version: $2/" "packages/$1/nfpm.yaml"
+  printf '%s\n' "$3" > "packages/$1/sha256"
+}
+
+# shellcheck disable=SC2317,SC2329 # called through try
+set_ubuntu() { printf '%s\n' "$1" > ubuntu-releases; }
+
+# run propose and record the result, without stopping the other updates
+try() {
+  [[ $mode == --pr ]] || return 0
+  # a subshell outside of `if`, so set -e stays active in it
+  set +e
+  (set -e; propose "$@")
+  local rc=$?
+  set -e
+  if [[ $rc == 0 ]]; then merged=1; else failed=1; fi
+  git switch -qf main
+}
+
+mode=${1:-}
+
+if ! releases=$(scripts/ubuntu-lts.sh); then
+  failed=1
+elif [[ $releases != "$(<ubuntu-releases)" ]]; then
+  list=${releases//$'\n'/ }
+  echo "ubuntu: $list"
+  try "update/ubuntu-${list// /-}" "Test on Ubuntu $list" \
+    "The supported Ubuntu LTS releases changed." set_ubuntu "$releases"
+fi
 
 for latest in packages/*/latest; do
   [[ -x $latest ]] || continue
@@ -39,15 +71,8 @@ for latest in packages/*/latest; do
   current=$(sed -n 's/^version: *//p' "$dir/nfpm.yaml")
   dpkg --compare-versions "$version" gt "$current" || continue
   echo "$name: $current -> $version"
-  if [[ ${1:-} == --pr ]]; then
-    # a subshell outside of `if`, so set -e stays active in it
-    set +e
-    (set -e; open_and_merge "$name" "$version" "$sums")
-    rc=$?
-    set -e
-    if [[ $rc == 0 ]]; then merged=1; else failed=1; fi
-    git switch -qf main
-  fi
+  try "update/$name-$version" "Update $name to $version" "Upstream released $name $version." \
+    bump "$name" "$version" "$sums"
 done
 
 # a merge made with GITHUB_TOKEN does not trigger the push event
