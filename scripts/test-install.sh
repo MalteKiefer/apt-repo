@@ -16,6 +16,11 @@ for image; do
     -e IMAGE="$image" "docker.io/library/$image" sh -ec '
       export DEBIAN_FRONTEND=noninteractive
       apt-get update -qq
+      # service packages call systemctl, which cannot work without a booted system
+      # (diverted, so that a later systemd install does not bring the real one back)
+      # systemd ships it as /bin/systemctl on oldstable and /usr/bin/systemctl later
+      for p in /bin/systemctl /usr/bin/systemctl; do dpkg-divert --quiet --add --divert "$p.real" "$p"; done
+      printf "#!/bin/sh\nexit 0\n" > /usr/bin/systemctl; chmod +x /usr/bin/systemctl
       # every desktop has this directory; without it xdg-desktop-menu fails in postinst
     mkdir -p /usr/share/desktop-directories
     for deb in /dist/*_all.deb /dist/*_amd64.deb; do
@@ -29,7 +34,7 @@ for image; do
           # musl: unused variants of node modules that ship for every C library
           case $f in *.so|*.so.*|*musl*) continue ;; esac
           [ -f "$f" ] && [ -x "$f" ] && [ ! -L "$f" ] && [ "$(head -c4 "$f" | tail -c3 | tr -d "\0")" = ELF ] || continue
-          if LD_LIBRARY_PATH=$(dirname "$f") ldd "$f" 2>/dev/null | grep "not found" >/tmp/missing; then
+          if LD_LIBRARY_PATH=$(dirname "$f") ldd "$f" 2>/dev/null | grep "not found" | grep -v "weak version" >/tmp/missing; then
             echo "$f: $(cat /tmp/missing)" >&2
             exit 1
           fi

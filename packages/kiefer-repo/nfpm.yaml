@@ -1,6 +1,6 @@
 name: kiefer-repo
 arch: all
-version: 1.0.0
+version: 1.1.0
 maintainer: Kiefer Networks <apt@kiefer-networks.de>
 description: APT source and signing key for repo.kiefer-networks.de
 homepage: https://github.com/MalteKiefer/apt-repo
@@ -17,5 +17,9 @@ contents:
     file_info: {mode: 0644}
   - src: ./52kiefer
     dst: /etc/apt/apt.conf.d/52kiefer
+    type: config|noreplace
+    file_info: {mode: 0644}
+  - src: ./preferences
+    dst: /etc/apt/preferences.d/kiefer
     type: config|noreplace
     file_info: {mode: 0644}

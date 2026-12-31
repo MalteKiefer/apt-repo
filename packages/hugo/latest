@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh gohugoio/hugo hugo_extended_@_linux-amd64.deb

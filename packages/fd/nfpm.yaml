@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: fd
+version: 10.5.2
+description: Find files
+homepage: https://github.com/sharkdp/fd
+license: Apache-2.0

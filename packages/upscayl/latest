@@ -1,0 +1,10 @@
+#!/bin/bash
+# The release assets have no digest, so take the checksum from upstream's update feed.
+set -euo pipefail
+base=https://github.com/upscayl/upscayl/releases
+feed=$(curl -fsSL --proto '=https' --retry 3 "$base/latest/download/latest-linux.yml")
+version=$(sed -n 's/^version: *//p' <<< "$feed")
+file=upscayl-$version-linux.deb
+sum=$(awk -v f="$file" '$1 == "-" {hit = $3 == f} hit && $1 == "sha512:" {print $2; exit}' <<< "$feed")
+echo "$version"
+echo "$(base64 -d <<< "$sum" | od -An -tx1 | tr -d ' \n')  $file"

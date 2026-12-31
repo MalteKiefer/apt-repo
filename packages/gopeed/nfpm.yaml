@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: gopeed
+version: 2.0.0
+description: Download manager
+homepage: https://gopeed.com
+license: GPL-3.0

@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: balena-etcher
+version: 2.1.12
+description: Write OS images to SD cards and USB drives
+homepage: https://etcher.balena.io
+license: Apache-2.0

@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: bat
+version: 0.27.0
+description: cat with syntax highlighting
+homepage: https://github.com/sharkdp/bat
+license: Apache-2.0

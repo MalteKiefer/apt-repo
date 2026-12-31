@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: pandoc
+version: 3.15
+description: Document converter
+homepage: https://pandoc.org
+license: GPL-2.0

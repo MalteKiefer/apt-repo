@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: siyuan
+version: 3.9.1
+description: Note taking
+homepage: https://b3log.org/siyuan
+license: AGPL-3.0

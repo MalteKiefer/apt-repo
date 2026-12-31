@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: beszel-agent
+version: 0.22.0
+description: Monitoring agent
+homepage: https://beszel.dev
+license: MIT

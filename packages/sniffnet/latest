@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh GyulyVGC/sniffnet Sniffnet_LinuxDEB_amd64.deb Sniffnet_LinuxDEB_arm64.deb

@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: sniffnet
+version: 1.6.0
+description: Network traffic monitor
+homepage: https://sniffnet.net
+license: Apache-2.0

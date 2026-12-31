@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: code-server
+version: 4.151.0
+description: VS Code in the browser
+homepage: https://github.com/coder/code-server
+license: MIT
