@@ -1,5 +1,5 @@
 #!/bin/bash
-# Publish the packages of the latest GitHub release into the signed apt repository.
+# Publish new packages from the GitHub releases into the signed apt repository.
 # Only packages with a provenance attestation from release.yml on main are added.
 set -euo pipefail
 umask 022
@@ -10,38 +10,58 @@ work=$(mktemp -d -p "${TMPDIR:-/var/tmp}") # disk, not a tmpfs
 trap 'rm -rf "$work"' EXIT
 
 fetch() { curl -fsSL --proto '=https' --retry 3 --max-filesize 500000000 "$@"; }
-asset() { jq -er --arg n "$1" '.assets[] | select(.name == $n).browser_download_url' "$work/release.json"; }
+# published version of package $1 for architecture $2, empty if none
+published() {
+  local filter=()
+  if [[ $2 != all ]]; then filter=(-A "$2"); fi
+  reprepro -b "$base" "${filter[@]}" list stable "$1" | awk 'NR == 1 {print $3}'
+}
+# true if $3 is not newer than what is published, so nothing is ever downgraded
+stale() {
+  local old
+  old=$(published "$1" "$2")
+  [[ -n $old ]] && dpkg --compare-versions "$3" le "$old"
+}
 
-status=$(curl -sS --proto '=https' -o "$work/release.json" -w '%{http_code}' \
-  "https://api.github.com/repos/$repo/releases/latest")
-if [[ $status == 404 ]]; then echo "no release yet"; exit 0; fi
+# shortcut: the newest 100 releases; paginate before a new server has to import more
+status=$(curl -sS --proto '=https' -o "$work/releases.json" -w '%{http_code}' \
+  "https://api.github.com/repos/$repo/releases?per_page=100")
 if [[ $status != 200 ]]; then echo "GitHub API: HTTP $status" >&2; exit 1; fi
 
-fetch -o "$work/attestations.jsonl" "$(asset attestations.jsonl)"
-names=$(jq -r '.assets[].name | select(endswith(".deb"))' "$work/release.json")
+# one line per package file: tag, file name, its url, url of the attestations
+list=$(jq -r '.[] | select(.draft or .prerelease | not)
+  | ([.assets[] | select(.name == "attestations.jsonl").browser_download_url][0]) as $bundle
+  | select($bundle)
+  | .tag_name as $tag
+  | .assets[] | select(.name | endswith(".deb"))
+  | [$tag, .name, .browser_download_url, $bundle] | @tsv' "$work/releases.json")
 
 # verify everything before the repository changes
-for name in $names; do
-  [[ $name =~ ^[a-z0-9][A-Za-z0-9+.~_-]*\.deb$ ]] || { echo "bad asset name: $name" >&2; exit 1; }
-  fetch -o "$work/$name" "$(asset "$name")"
-  gh attestation verify "$work/$name" --repo "$repo" \
-    --bundle "$work/attestations.jsonl" \
+debs=()
+while IFS=$'\t' read -r tag name url bundle; do
+  [[ -n $tag ]] || continue
+  [[ $name =~ ^([a-z0-9][a-z0-9+.-]*)_([A-Za-z0-9.+~-]+)_(all|amd64|arm64)\.deb$ ]] ||
+    { echo "bad asset name: $name" >&2; exit 1; }
+  # published already: do not download it again
+  if stale "${BASH_REMATCH[1]}" "${BASH_REMATCH[3]}" "${BASH_REMATCH[2]}"; then continue; fi
+  dir=$work/${#debs[@]}
+  mkdir "$dir"
+  fetch -o "$dir/attestations.jsonl" "$bundle"
+  fetch -o "$dir/$name" "$url"
+  gh attestation verify "$dir/$name" --repo "$repo" \
+    --bundle "$dir/attestations.jsonl" \
     --signer-workflow "$repo/.github/workflows/release.yml" \
     --source-ref refs/heads/main \
     --deny-self-hosted-runners >/dev/null
-done
+  debs+=("$dir/$name")
+done <<< "$list"
 
-for name in $names; do
-  deb=$work/$name
+for deb in "${debs[@]}"; do
   pkg=$(dpkg-deb -f "$deb" Package)
   new=$(dpkg-deb -f "$deb" Version)
   arch=$(dpkg-deb -f "$deb" Architecture)
-  # per architecture: the same version arrives once for each of them
-  filter=()
-  if [[ $arch != all ]]; then filter=(-A "$arch"); fi
-  old=$(reprepro -b "$base" "${filter[@]}" list stable "$pkg" | awk 'NR == 1 {print $3}')
-  # equal or older: keep what is published, so an old release cannot downgrade
-  if [[ -n $old ]] && dpkg --compare-versions "$new" le "$old"; then continue; fi
+  # again from the package itself, and for releases that hold the same file twice
+  if stale "$pkg" "$arch" "$new"; then continue; fi
   reprepro -b "$base" -S admin -P optional includedeb stable "$deb"
   # stable URL to set up a new machine
   if [[ $pkg == kiefer-repo ]]; then install -m 644 "$deb" "$web/kiefer-repo.deb"; fi

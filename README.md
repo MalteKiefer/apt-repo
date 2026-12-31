@@ -8,6 +8,13 @@
 Signed APT repository at `https://repo.kiefer-networks.de/apt`, suite `stable`,
 for Debian and Ubuntu (amd64, arm64).
 
+One suite serves all releases. CI installs the packages (amd64) on:
+
+| Distribution | Releases |
+|---|---|
+| Debian | oldstable, stable, testing and unstable (the last two only warn) |
+| Ubuntu | 22.04, 24.04, 26.04 LTS |
+
 This is a personal packaging project. It is not affiliated with or endorsed by
 Debian, Ubuntu or any software vendor.
 
@@ -56,7 +63,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 ## How updates work
 
 1. `update-check.yml` runs every 6 hours and opens a pull request per new
-   upstream version.
+   upstream version and when the supported Ubuntu LTS releases change.
 2. The same run waits for CI and CodeQL, merges and starts `release.yml`. A
    failure opens an issue.
 3. The server picks up the release within the hour.
@@ -73,8 +80,11 @@ sudo dpkg-reconfigure -plow unattended-upgrades
    For several architectures list them in `arches`; `test.sh` runs after the
    install in CI.
 4. Raise `version` for every change. The server ignores equal or older versions.
-5. Run `scripts/readme.sh` and open a pull request. Merging it publishes. Each
-   release holds all packages.
+5. Run `scripts/readme.sh` and open a pull request. Merging it publishes.
+
+Only what changed is built: CI builds the packages a pull request touches (all if
+the build scripts change), `release.yml` those without a release for their
+version. Each package version gets its own release `<name>-<version>`.
 
 ## Server
 

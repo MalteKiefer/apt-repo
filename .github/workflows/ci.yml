@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0 # to find the changed packages
       - name: Install tools
         run: |
           sudo apt-get update -qq
@@ -31,18 +32,18 @@ jobs:
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: Shellcheck
         run: shellcheck scripts/*.sh server/publish packages/*/*.sh packages/*/latest
-      - name: Build
-        run: scripts/build.sh
+      - name: Build changed packages
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
+        run: |
+          names=$(scripts/select.sh changed "$BASE")
+          echo "changed: ${names:-none}"
+          # shellcheck disable=SC2086 # package names have no spaces
+          scripts/build.sh $names
       - name: Test publishing
         run: scripts/test-publish.sh
       - name: Install on Debian and Ubuntu
-        run: |
-          for image in debian:12 debian:13 ubuntu:24.04 ubuntu:26.04; do
-            docker run --rm -v "$PWD/dist:/dist:ro" -v "$PWD/packages:/packages:ro" "$image" \
-              sh -ec 'apt-get update -qq
-                      apt-get install -y -qq /dist/*_all.deb /dist/*_amd64.deb >/dev/null
-                      for t in /packages/*/test.sh; do "$t"; done'
-          done
+        run: scripts/test-install.sh
       - name: README is current
         run: |
           scripts/readme.sh

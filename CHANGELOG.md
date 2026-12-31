@@ -9,6 +9,13 @@
 - Release workflow with build provenance, and the server side publish timer.
 - Update check that opens, tests and merges version updates.
 
+### Changed
+
+- The update check follows new and expired Ubuntu LTS releases.
+- Install tests on Debian oldstable, stable, testing, unstable and Ubuntu 22.04, 24.04, 26.04.
+- Only changed packages are built, one release per package version.
+- The server downloads only packages that are not published yet.
+
 ### Fixed
 
 - The server publishes every architecture of a package, not only the first.

@@ -15,4 +15,7 @@ TABLE=$table awk '
   /<!-- packages:start -->/ { print; print ENVIRON["TABLE"]; skip = 1 }
   /<!-- packages:end -->/ { skip = 0 }
   !skip' README.md > README.tmp
-mv README.tmp README.md
+# the Ubuntu row follows the list the tests use
+ubuntu=$(paste -sd, ubuntu-releases)
+sed "s/^| Ubuntu | .* |$/| Ubuntu | ${ubuntu//,/, } LTS |/" README.tmp > README.md
+rm README.tmp

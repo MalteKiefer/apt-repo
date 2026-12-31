@@ -1,14 +1,14 @@
 #!/bin/bash
-# Build every packages/*/nfpm.yaml into dist/. An optional build.sh next to it
-# fetches or compiles the content for $ARCH first.
+# Build packages/<name> into dist/ for every name given as argument. An optional
+# build.sh next to nfpm.yaml fetches or compiles the content for $ARCH first.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 out=$PWD/dist
 rm -rf "$out"
 mkdir -p "$out"
-for dir in packages/*/; do
+for name in "$@"; do
   (
-    cd "$dir"
+    cd "packages/$name"
     # one build per line of "arches", or one for packages that set arch in nfpm.yaml
     arches=all
     if [[ -f arches ]]; then arches=$(<arches); fi
