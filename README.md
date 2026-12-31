@@ -60,8 +60,8 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`ente`](https://ente.io) | 2.0.1 | Ente Photos desktop app |
 | [`kiefer-repo`](https://github.com/MalteKiefer/apt-repo) | 1.0.0 | APT source and signing key for repo.kiefer-networks.de |
 | [`localsend`](https://localsend.org) | 1.19.1 | Share files to nearby devices |
-| [`protonmail-bridge`](https://proton.me/mail/bridge) | 3.27.2 | Proton Mail Bridge for desktop mail clients |
 | [`proton-pass`](https://proton.me/pass) | 1.46.0 | Proton Pass password manager |
+| [`protonmail-bridge`](https://proton.me/mail/bridge) | 3.27.2 | Proton Mail Bridge for desktop mail clients |
 | [`zen-browser`](https://zen-browser.app) | 1.28b | Firefox based web browser, repackaged from the upstream release |
 <!-- packages:end -->
 
