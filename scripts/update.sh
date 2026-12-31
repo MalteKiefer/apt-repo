@@ -55,7 +55,7 @@ mode=${1:-}
 for latest in packages/*/latest; do
   [[ -x $latest ]] || continue
   dir=${latest%/latest} name=$(basename "${latest%/latest}")
-  if ! out=$("$latest"); then echo "$name: version check failed" >&2; failed=1; continue; fi
+  if ! out=$(cd "$dir" && ./latest); then echo "$name: version check failed" >&2; failed=1; continue; fi
   version=${out%%$'\n'*}
   sums=${out#*$'\n'}
   # upstream data goes into files and commands: accept plain versions and hashes only
