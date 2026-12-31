@@ -26,13 +26,13 @@ propose() { # branch title body command...: run the command, then PR, test and m
   gh pr merge "$branch" --squash --delete-branch --match-head-commit "$(git rev-parse HEAD)"
 }
 
-# shellcheck disable=SC2329 # called through try
+# shellcheck disable=SC2317,SC2329 # called through try
 bump() { # name version checksums
   sed -i "s/^version: .*/version: $2/" "packages/$1/nfpm.yaml"
   printf '%s\n' "$3" > "packages/$1/sha256"
 }
 
-# shellcheck disable=SC2329 # called through try
+# shellcheck disable=SC2317,SC2329 # called through try
 set_ubuntu() { printf '%s\n' "$1" > ubuntu-releases; }
 
 # run propose and record the result, without stopping the other updates
