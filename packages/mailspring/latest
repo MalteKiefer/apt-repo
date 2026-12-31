@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh Foundry376/Mailspring mailspring-@-amd64.deb mailspring-@-arm64.deb

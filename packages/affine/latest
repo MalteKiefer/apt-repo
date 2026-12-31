@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh toeverything/AFFiNE affine-@-stable-linux-x64.deb affine-@-stable-linux-arm64.deb

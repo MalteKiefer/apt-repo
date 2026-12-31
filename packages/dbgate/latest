@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh dbgate/dbgate dbgate-@-linux_amd64.deb

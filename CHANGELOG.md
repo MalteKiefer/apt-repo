@@ -12,6 +12,7 @@
 
 ### Added
 
+- `affine`, `aw-tauri`, `bitwarden`, `dbgate`, `feishin`, `headlamp`, `jan`, `joplin`, `legcord`, `mailspring`, `mockoon`, `open-webui`, `pulsar`, `quarto`, `simplenote`, `simplex`, `sparrowwallet`, `tidal-hifi`, `trilium`.
 - `cinny`, `dive`, `espanso`, `grpcurl`, `headscale`, `k9s`, `lan-mouse`, `lapce`, `neo-htop`, `opendeck`, `rocketchat`, `switch-hosts`, `tabularis`, `watchexec-cli`, `windscribe`.
 
 - `rustdesk`, taken over from upstream, and `jdownloader`, a launcher that fetches the program from its vendor.

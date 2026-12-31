@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: open-webui
+version: 0.1.4
+description: Open WebUI desktop app
+homepage: https://openwebui.com
+license: AGPL-3.0

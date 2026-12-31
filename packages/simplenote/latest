@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh Automattic/simplenote-electron Simplenote-linux-@-amd64.deb Simplenote-linux-@-arm64.deb

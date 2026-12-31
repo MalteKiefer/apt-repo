@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: feishin
+version: 1.17.0
+description: Music player for self hosted servers
+homepage: https://github.com/jeffvli/feishin
+license: GPL-3.0

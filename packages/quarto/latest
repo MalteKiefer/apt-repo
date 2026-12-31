@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh quarto-dev/quarto-cli quarto-@-linux-amd64.deb quarto-@-linux-arm64.deb

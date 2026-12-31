@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: mailspring
+version: 2.0.3
+description: Mail client
+homepage: https://getmailspring.com
+license: GPL-3.0

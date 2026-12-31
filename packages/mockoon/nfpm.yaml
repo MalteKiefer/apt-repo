@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: mockoon
+version: 9.12.0
+description: API mocking
+homepage: https://mockoon.com
+license: MIT

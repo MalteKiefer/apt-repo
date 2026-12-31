@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh simplex-chat/simplex-chat simplex-desktop-ubuntu-22_04-x86_64.deb simplex-desktop-ubuntu-22_04-aarch64.deb
