@@ -1,0 +1,21 @@
+name: kiefer-repo
+arch: all
+version: 1.0.0
+maintainer: Kiefer Networks <apt@kiefer-networks.de>
+description: APT source and signing key for repo.kiefer-networks.de
+homepage: https://github.com/MalteKiefer/apt-repo
+section: admin
+priority: optional
+recommends: [unattended-upgrades]
+contents:
+  - src: ./kiefer-archive-keyring.gpg
+    dst: /usr/share/keyrings/kiefer-archive-keyring.gpg
+    file_info: {mode: 0644}
+  - src: ./kiefer.sources
+    dst: /etc/apt/sources.list.d/kiefer.sources
+    type: config|noreplace
+    file_info: {mode: 0644}
+  - src: ./52kiefer
+    dst: /etc/apt/apt.conf.d/52kiefer
+    type: config|noreplace
+    file_info: {mode: 0644}
