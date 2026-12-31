@@ -84,6 +84,8 @@ jobs:
           scripts/test-publish.sh
       - name: Test the transfer limit
         run: scripts/test-traffic-limit.sh
+      - name: Test the update check
+        run: scripts/test-update.sh
 
   workflows:
     name: Workflow security
