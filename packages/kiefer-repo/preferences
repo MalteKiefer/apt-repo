@@ -1,0 +1,6 @@
+# Debian ships these too, and upstream's build leaves files out (fzf key
+# bindings, batcat, ...). So Debian's version stays, like with backports:
+# install the newer one with "apt install <name>=<version>", updates follow.
+Package: bat fzf hugo pandoc ripgrep zoxide
+Pin: release o=kiefer-networks
+Pin-Priority: 100

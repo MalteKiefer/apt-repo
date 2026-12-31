@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: upscayl
+version: 2.15.0
+description: Image upscaler
+homepage: https://upscayl.org
+license: AGPL-3.0

@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh henrygd/beszel beszel-agent_@_linux_amd64.deb beszel-agent_@_linux_arm64.deb

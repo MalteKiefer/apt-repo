@@ -12,6 +12,8 @@
 
 ### Added
 
+- `appflowy`, `balena-etcher`, `bat`, `beszel-agent`, `code-server`, `fd`, `fzf`, `gopeed`, `hugo`, `minikube`, `pandoc`, `readest`, `ripgrep`, `siyuan`, `sniffnet`, `upscayl`, `zoxide`.
+- `kiefer-repo` 1.1.0 keeps Debian's version of software Debian also ships until you ask for the newer one.
 - `affine`, `aw-tauri`, `bitwarden`, `dbgate`, `feishin`, `headlamp`, `jan`, `joplin`, `legcord`, `mailspring`, `mockoon`, `open-webui`, `pulsar`, `quarto`, `simplenote`, `simplex`, `sparrowwallet`, `tidal-hifi`, `trilium`.
 - `cinny`, `dive`, `espanso`, `grpcurl`, `headscale`, `k9s`, `lan-mouse`, `lapce`, `neo-htop`, `opendeck`, `rocketchat`, `switch-hosts`, `tabularis`, `watchexec-cli`, `windscribe`.
 

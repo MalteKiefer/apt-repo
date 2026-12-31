@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh GopeedLab/gopeed Gopeed-v@-linux-amd64.deb Gopeed-v@-linux-arm64.deb

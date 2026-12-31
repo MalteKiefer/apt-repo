@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: hugo
+version: 0.174.0
+description: Static site generator (extended)
+homepage: https://gohugo.io
+license: Apache-2.0
