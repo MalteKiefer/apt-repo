@@ -82,6 +82,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq reprepro
           scripts/test-publish.sh
+      - name: Test the transfer limit
+        run: scripts/test-traffic-limit.sh
 
   workflows:
     name: Workflow security

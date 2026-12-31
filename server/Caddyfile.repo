@@ -1,0 +1,25 @@
+# site block in /etc/caddy/Caddyfile; "hardened" is the server's TLS and header snippet
+repo.kiefer-networks.de {
+	redir / https://github.com/MalteKiefer/apt-repo
+	import hardened
+	root * /srv/apt/public
+
+	# nothing here is ever written by a client
+	@write not method GET HEAD
+	respond @write 405
+	# clients over the daily transfer limit, see server/traffic-limit
+	import /etc/caddy/repo-limit*.conf
+
+	# pool files never change under the same name, indices must be revalidated
+	header /apt/pool/* Cache-Control "public, max-age=31536000, immutable"
+	header /apt/dists/* Cache-Control "no-cache"
+
+	file_server
+	log {
+		output file /var/log/caddy/repo.log {
+			roll_size 20MiB
+			roll_keep 5
+		}
+		format json
+	}
+}

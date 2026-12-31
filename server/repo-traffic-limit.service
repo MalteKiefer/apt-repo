@@ -1,0 +1,6 @@
+[Unit]
+Description=Block clients over the daily transfer limit of the apt repository
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/repo-traffic-limit

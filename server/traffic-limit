@@ -1,0 +1,25 @@
+#!/bin/bash
+# Block a client from the repository site once it exceeds the daily transfer limit.
+# Stock Caddy cannot limit bandwidth, so this reads its access log instead.
+set -euo pipefail
+
+logs=${LOG_DIR:-/var/log/caddy}
+out=${OUT:-/etc/caddy/repo-limit.conf}
+limit=${LIMIT_BYTES:-20000000000} # 20 GB per address and 24 hours
+
+usage=$(find "$logs" -name 'repo*.log*' -mtime -2 -exec zcat -f {} + |
+  jq -rR --argjson since "$(($(date +%s) - 86400))" \
+    'fromjson? | select(.ts > $since) | "\(.request.client_ip) \(.size)"' |
+  awk '{sum[$1] += $2; total += $2} END {for (ip in sum) printf "%s %.0f\n", ip, sum[ip]; printf "total %.0f\n", total}')
+blocked=$(awk -v limit="$limit" '$1 != "total" && $2 > limit {print $1}' <<< "$usage" | sort | tr '\n' ' ')
+
+new="# written by repo-traffic-limit"
+if [[ -n $blocked ]]; then
+  new+=$'\n'"@over_limit client_ip ${blocked% }"$'\n'"respond @over_limit \"daily transfer limit reached\" 429"
+fi
+if [[ $new == "$(cat "$out" 2>/dev/null)" ]]; then exit 0; fi
+
+printf '%s\n' "$new" > "$out"
+chmod 644 "$out"
+echo "last 24h: $(awk '$1 == "total" {print $2}' <<< "$usage") bytes, blocked: ${blocked:-none}"
+if [[ -z ${NO_RELOAD:-} ]]; then systemctl reload caddy; fi

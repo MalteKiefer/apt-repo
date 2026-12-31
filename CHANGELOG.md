@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Security
+
+- Daily transfer limit of 20 GB per address, read-only methods and cache headers on the repository site.
+
 ### Upgrade notes
 
 - **Breaking:** Ubuntu is no longer supported or tested. Only Debian is.
