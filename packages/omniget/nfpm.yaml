@@ -1,6 +1,6 @@
 # metadata only: build.sh takes over the upstream .deb
 name: omniget
-version: 1.0.5
+version: 1.0.6
 description: "Free, open-source video downloader, download manager and yt-dlp GUI for"
 homepage: https://github.com/tonhowtf/omniget
 license: GPL-3.0

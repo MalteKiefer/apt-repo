@@ -173,7 +173,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`neo-htop`](https://github.com/Abdenasser/neohtop) | 1.3.0 | Graphical system monitor |
 | [`netron`](https://github.com/lutzroeder/netron) | 9.4.3 | "Visualizer for neural network, deep learning and machine learning models" |
 | [`note-gen`](https://github.com/codexu/note-gen) | 0.43.0 | "Capture first. Organize later. A local-first Markdown app that turns scattered" |
-| [`omniget`](https://github.com/tonhowtf/omniget) | 1.0.5 | "Free, open-source video downloader, download manager and yt-dlp GUI for" |
+| [`omniget`](https://github.com/tonhowtf/omniget) | 1.0.6 | "Free, open-source video downloader, download manager and yt-dlp GUI for" |
 | [`onefetch`](https://github.com/o2sh/onefetch) | 3.6.0 | "Command-line Git information tool" |
 | [`onyx`](https://github.com/onyx-dot-app/onyx) | 6.0.4 | "Open Source AI Platform - AI Chat with advanced features that works with every" |
 | [`opcode`](https://github.com/winfunc/opcode) | 0.2.0 | "A powerful GUI app and Toolkit for Claude Code - Create custom agents, manage" |
