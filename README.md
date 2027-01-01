@@ -153,7 +153,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`llm-wiki`](https://github.com/nashsu/llm_wiki) | 0.6.13 | "LLM Wiki is a cross-platform desktop application that turns your documents into" |
 | [`localsend`](https://localsend.org) | 1.19.1 | Share files to nearby devices |
 | [`lsd`](https://github.com/lsd-rs/lsd) | 1.2.0 | "The next gen ls command" |
-| [`lx-music-desktop`](https://github.com/lyswhut/lx-music-desktop) | 2.12.7 | "Electron" |
+| [`lx-music-desktop`](https://github.com/lyswhut/lx-music-desktop) | 2.12.8 | "Electron" |
 | [`mailspring`](https://getmailspring.com) | 2.0.3 | Mail client |
 | [`marktext`](https://github.com/marktext/marktext) | 0.24.0 | "A simple and elegant markdown editor, available for Linux, macOS and Windows" |
 | [`mediamtx`](https://github.com/bluenviron/mediamtx) | 1.23.0 | "Ready-to-use Media-over-QUIC / SRT / WebRTC / RTSP / RTMP / LL-HLS / MPEG-TS /" |
