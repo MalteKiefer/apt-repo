@@ -40,6 +40,7 @@
 
 ### Fixed
 
+- The update check could not merge its own pull requests: their checks waited for an approval. It needs the new secret `PR_TOKEN`.
 - The server publishes packages whose name has capital letters (`appflowy`).
 - The scheduled update check failed for 39 packages: it ran their version scripts from the wrong directory.
 - The server publishes packages whose `Source` field holds a URL, and one refused package no longer blocks the others.
