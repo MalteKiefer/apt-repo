@@ -12,6 +12,14 @@ table=$(
       "$(field name "$f")" "$(field homepage "$f")" "$(field version "$f")" "$(field description "$f")"
   done
 )
+# closed by default, the list is long; GitHub renders the table only between blank lines
+count=$(set -- packages/*/nfpm.yaml; echo $#)
+table="<details>
+<summary>Show all $count packages</summary>
+
+$table
+
+</details>"
 TABLE=$table awk '
   /<!-- packages:start -->/ { print; print ENVIRON["TABLE"]; skip = 1 }
   /<!-- packages:end -->/ { skip = 0 }
