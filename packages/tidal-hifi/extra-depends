@@ -1,1 +1,1 @@
-libc6 (>= 2.38)
+libc6 (>= 2.38), libasound2t64 | libasound2

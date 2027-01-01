@@ -1,1 +1,1 @@
-libwayland-egl1, libxcb-shape0, libharfbuzz0b
+libwayland-egl1, libxcb-shape0, libharfbuzz0b, libwayland-cursor0

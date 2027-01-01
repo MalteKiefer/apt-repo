@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   install:
-    name: Install on ${{ matrix.release }}
+    name: Install on ${{ matrix.release }} (${{ matrix.shard }})
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -23,6 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         release: [oldstable, stable, testing, unstable]
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,9 +33,11 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
           ONLY_ARCH: amd64
+          SHARD: ${{ matrix.shard }}
         run: |
           scripts/install-nfpm.sh "$RUNNER_TEMP/bin"
-          names=$(scripts/select.sh changed "$BASE")
+          # every fourth changed package: all of them do not fit on one runner
+          names=$(scripts/select.sh changed "$BASE" | awk -v shard="$SHARD" 'NR % 4 == shard')
           echo "changed: ${names:-none}"
           # shellcheck disable=SC2086 # package names have no spaces
           PATH="$RUNNER_TEMP/bin:$PATH" scripts/build.sh $names
@@ -43,20 +46,49 @@ jobs:
           RELEASE: ${{ matrix.release }}
         run: scripts/test-install.sh "debian:$RELEASE"
 
+  arm64:
+    name: Build arm64 (${{ matrix.shard }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # to find the changed packages
+      - name: Build changed packages
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
+          ONLY_ARCH: arm64
+          SHARD: ${{ matrix.shard }}
+        run: |
+          scripts/install-nfpm.sh "$RUNNER_TEMP/bin"
+          # every fourth changed package: all of them do not fit on one runner
+          names=$(scripts/select.sh changed "$BASE" | awk -v shard="$SHARD" 'NR % 4 == shard')
+          echo "changed: ${names:-none}"
+          # shellcheck disable=SC2086 # package names have no spaces
+          PATH="$RUNNER_TEMP/bin:$PATH" scripts/build.sh $names
+
   # the required check: passes only if every install job did
   build:
     name: Build and test
-    needs: install
+    needs: [install, arm64]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
       contents: read
     steps:
-      - name: Require the install jobs
+      - name: Require the install and build jobs
         env:
-          RESULT: ${{ needs.install.result }}
-        run: test "$RESULT" = success
+          INSTALL: ${{ needs.install.result }}
+          ARM64: ${{ needs.arm64.result }}
+        run: test "$INSTALL" = success && test "$ARM64" = success
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -67,16 +99,6 @@ jobs:
         run: |
           scripts/readme.sh
           git diff --exit-code README.md
-      - name: Build changed arm64 packages
-        env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
-          ONLY_ARCH: arm64
-        run: |
-          scripts/install-nfpm.sh "$RUNNER_TEMP/bin"
-          names=$(scripts/select.sh changed "$BASE")
-          echo "changed: ${names:-none}"
-          # shellcheck disable=SC2086 # package names have no spaces
-          PATH="$RUNNER_TEMP/bin:$PATH" scripts/build.sh $names
       - name: Test publishing
         run: |
           sudo apt-get update -qq
