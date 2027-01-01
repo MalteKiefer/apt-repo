@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: deskflow
+version: 1.27.0.0
+description: "Share one keyboard and mouse between computers"
+homepage: https://github.com/deskflow/deskflow
+license: GPL-2.0

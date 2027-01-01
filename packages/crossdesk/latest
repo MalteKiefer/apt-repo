@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh kunkundi/crossdesk crossdesk-linux-amd64-v@.deb crossdesk-linux-arm64-v@.deb

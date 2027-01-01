@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: karing
+version: 1.2.29+3212
+description: "Proxy utility with routing rules for clash and sing-box"
+homepage: https://github.com/KaringX/karing
+license: GPL-3.0
