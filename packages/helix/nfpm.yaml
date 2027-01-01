@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: helix
+version: 25.7.1
+description: "Post-modern modal text editor"
+homepage: https://github.com/helix-editor/helix
+license: MPL-2.0

@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+VERSION_SED='s/$/.0/' ../../scripts/github-latest.sh deskflow/deskflow deskflow-%-debian-trixie-x86_64.deb deskflow-%-debian-trixie-aarch64.deb

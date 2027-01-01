@@ -12,6 +12,7 @@
 
 ### Added
 
+- `clashmi`, `crossdesk`, `deskflow`, `helix`, `karing` and `tolaria`, whose .deb versions differ from their release tags. `kiefer-repo` 1.3.0 keeps Debian's `deskflow`.
 - 141 packages that repackage the upstream .deb of their GitHub releases. Those that Debian also ships are pinned low (`kiefer-repo` 1.2.0): Debian's version wins unless a version is requested.
 - `appflowy`, `balena-etcher`, `bat`, `beszel-agent`, `code-server`, `fd`, `fzf`, `gopeed`, `hugo`, `minikube`, `pandoc`, `readest`, `ripgrep`, `siyuan`, `sniffnet`, `upscayl`, `zoxide`.
 - `kiefer-repo` 1.1.0 keeps Debian's version of software Debian also ships until you ask for the newer one.

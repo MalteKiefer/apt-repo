@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: tolaria
+version: 2026.12.24
+description: "Desktop app to manage markdown knowledge bases"
+homepage: https://github.com/refactoringhq/tolaria
+license: AGPL-3.0

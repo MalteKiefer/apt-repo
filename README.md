@@ -75,14 +75,17 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`cindy`](https://github.com/makecindy/cindy) | 0.1.218 | "Consider it done. The open-source AI agent that works out of the box AI Agent" |
 | [`cinny`](https://cinny.in) | 5.0.3 | Matrix chat client |
 | [`clash-verge`](https://github.com/clash-verge-rev/clash-verge-rev) | 2.6.0 | "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux" |
+| [`clashmi`](https://github.com/KaringX/clashmi) | 1.0.35+3002 | "Clash Mihomo client" |
 | [`claude-cage`](https://github.com/Lee-xeo/Claude-Cage) | 0.2.9 | "Cage Claude" |
 | [`claude-code-desktop`](https://github.com/NanmiCoder/cc-haha) | 0.9.6 | "Claude Code / AI Agent Agent Git Worktree DiffComputer Use H5 Local-first" |
 | [`code-server`](https://github.com/coder/code-server) | 4.151.0 | VS Code in the browser |
 | [`codex-plus-plus`](https://github.com/BigPizzaV3/CodexPlusPlus) | 2.9.29 | "An enhanced tool for CodexApp, striving to make Codex better to use and more" |
 | [`croc`](https://github.com/schollz/croc) | 11.7.5 | "Easily and securely send things from one computer to another crocodile package" |
+| [`crossdesk`](https://github.com/kunkundi/crossdesk) | 1.7.14-1-20261228 | "Lightweight remote desktop" |
 | [`d2`](https://github.com/d2lang/d2) | 0.12.2 | "D2 is a modern diagram scripting language that turns text to diagrams" |
 | [`dbgate`](https://dbgate.org) | 7.4.0 | Database manager |
 | [`dbx`](https://github.com/t8y2/dbx) | 0.6.86 | "lightweight cross-platform database client for 100+ databases, including MySQL" |
+| [`deskflow`](https://github.com/deskflow/deskflow) | 1.27.0.0 | "Share one keyboard and mouse between computers" |
 | [`deskreen-ce`](https://github.com/pavlobu/deskreen) | 3.2.16 | "Deskreen turns any device with a web browser into a secondary screen for your" |
 | [`dev-sidecar`](https://github.com/docmirror/dev-sidecar) | 2.3.5 | "githubgithubgit clonegit releasestackoverflow" |
 | [`dive`](https://github.com/wagoodman/dive) | 0.13.1 | Explore the layers of a container image |
@@ -119,6 +122,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`handy`](https://github.com/cjpais/Handy) | 0.10.3 | "A free, open source, and extensible speech-to-text application that works" |
 | [`headlamp`](https://headlamp.dev) | 0.47.0 | Kubernetes web UI as desktop app |
 | [`headscale`](https://headscale.net) | 0.29.9 | Self hosted Tailscale control server |
+| [`helix`](https://github.com/helix-editor/helix) | 25.7.1 | "Post-modern modal text editor" |
 | [`hermes-desktop`](https://github.com/fathah/hermes-desktop) | 0.8.0 | "Desktop Companion for Hermes Agent" |
 | [`hermes-studio`](https://github.com/EKKOLearnAI/ekko-studio) | 0.8.51 | "Ekko Studio is a local-first AI workspace for multi-agent chat, coding, and" |
 | [`heroic`](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) | 2.22.4 | "A games launcher for GOG, Amazon and Epic Games for Linux, Windows and macOS" |
@@ -131,8 +135,9 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`jdownloader`](https://jdownloader.org) | 1.0.0 | Launcher for JDownloader 2, downloads the program from its vendor on first start |
 | [`joplin`](https://joplinapp.org) | 3.7.27 | Note taking |
 | [`k9s`](https://k9scli.io) | 0.60.0 | Terminal UI for Kubernetes |
+| [`karing`](https://github.com/KaringX/karing) | 1.2.29+3212 | "Proxy utility with routing rules for clash and sing-box" |
 | [`kazumi`](https://github.com/Predidit/Kazumi) | 2.5.2 | "Kazumi" |
-| [`kiefer-repo`](https://github.com/MalteKiefer/apt-repo) | 1.2.0 | APT source and signing key for repo.kiefer-networks.de |
+| [`kiefer-repo`](https://github.com/MalteKiefer/apt-repo) | 1.3.0 | APT source and signing key for repo.kiefer-networks.de |
 | [`kiri`](https://github.com/libracoder/kiri) | 0.3.4 | "A drop-in Rust container runtime and free Docker alternative, with full Docker" |
 | [`komi-store`](https://github.com/komi-store/komi-store) | 1.9.4 | "A free, open-source app store for developers' releases on GitHub, Codeberg" |
 | [`koodo-reader`](https://github.com/koodo-reader/koodo-reader) | 2.5.1 | "A modern ebook manager and reader with sync and backup capacities for Windows" |
@@ -234,6 +239,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`thoughts`](https://github.com/wanglin2/mind-map) | 0.21.1 | "SimpleMindMapA powerful mind map" |
 | [`tidal-hifi`](https://github.com/Mastermindzh/tidal-hifi) | 9.1.0 | Tidal web player as desktop app |
 | [`tinyrdm`](https://github.com/tiny-craft/tiny-rdm) | 1.2.7 | "Tiny RDM (Tiny Redis Desktop Manager) - A modern, colorful, super lightweight" |
+| [`tolaria`](https://github.com/refactoringhq/tolaria) | 2026.12.24 | "Desktop app to manage markdown knowledge bases" |
 | [`toonflow`](https://github.com/HBAI-Ltd/Toonflow-app) | 2.2.0 | "Toonflow AI AI Agent MCP Open-source AI short drama and motion comic creation" |
 | [`toxiproxy`](https://github.com/Shopify/toxiproxy) | 2.13.0 | "alarmclock fire A TCP proxy to simulate network and system conditions for chaos" |
 | [`trilium`](https://triliumnotes.org) | 0.109.1 | Hierarchical note taking |
@@ -263,7 +269,7 @@ need Debian 13 or later.
 
 ### Software Debian also ships
 
-`bat`, `fzf`, `hugo`, `pandoc`, `ripgrep` and `zoxide` are newer here, but
+`bat`, `deskflow`, `fzf`, `hugo`, `pandoc`, `ripgrep` and `zoxide` are newer here, but
 `apt` keeps Debian's version unless you ask, as with backports:
 
 ```sh

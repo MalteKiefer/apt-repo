@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+VERSION_SED='s/\.([0-9]+)$/+\1/' ../../scripts/github-latest.sh KaringX/clashmi clashmi_%_linux_amd64.deb
