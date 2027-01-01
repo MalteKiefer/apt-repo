@@ -1,6 +1,6 @@
 # metadata only: build.sh takes over the upstream .deb
 name: agent-canvas
-version: 1.60.0
+version: 1.60.1
 description: "OpenHands AI-Driven Development"
 homepage: https://github.com/OpenHands/OpenHands
 license: MIT
