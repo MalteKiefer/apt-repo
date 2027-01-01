@@ -187,7 +187,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`openchamber`](https://github.com/openchamber/openchamber) | 2.12.1 | "Open-source workspace for AI coding agents. Work with one agent or coordinate" |
 | [`opencode`](https://github.com/anomalyco/opencode) | 2.7.0 | "The open source coding agent" |
 | [`opendeck`](https://github.com/nekename/OpenDeck) | 2.14.4 | Software for stream controller devices |
-| [`openmausbot`](https://github.com/milind-soni/OpenMausBot) | 0.1.227 | "Open-source Grok Bot alternative with a virtual machine that bots can use" |
+| [`openmausbot`](https://github.com/milind-soni/OpenMausBot) | 0.1.228 | "Open-source Grok Bot alternative with a virtual machine that bots can use" |
 | [`opensnitch`](https://github.com/evilsocket/opensnitch) | 1.8.0 | "OpenSnitch is a GNU/Linux interactive application firewall inspired by Little" |
 | [`pake-plus`](https://github.com/Sjj1024/PakePlus) | 2.2.8 | "Turn any webpage/HTML/Vue/React and so on into desktop and mobile app under 5M" |
 | [`pandoc`](https://pandoc.org) | 3.15 | Document converter |
