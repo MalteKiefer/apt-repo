@@ -23,10 +23,16 @@ stale() {
   [[ -n $old ]] && dpkg --compare-versions "$3" le "$old"
 }
 
-# shortcut: the newest 100 releases; paginate before a new server has to import more
-status=$(curl -sS --proto '=https' -o "$work/releases.json" -w '%{http_code}' \
-  "https://api.github.com/repos/$repo/releases?per_page=100")
-if [[ $status != 200 ]]; then echo "GitHub API: HTTP $status" >&2; exit 1; fi
+# all pages: the API returns at most 100 releases at once
+page=1
+while true; do
+  status=$(curl -sS --proto '=https' -o "$work/page$page.json" -w '%{http_code}' \
+    "https://api.github.com/repos/$repo/releases?per_page=100&page=$page")
+  if [[ $status != 200 ]]; then echo "GitHub API: HTTP $status" >&2; exit 1; fi
+  if [[ $(jq length "$work/page$page.json") -lt 100 ]]; then break; fi
+  page=$((page + 1))
+done
+jq -s add "$work"/page*.json > "$work/releases.json"
 
 # one line per package file: tag, file name, its url, url of the attestations
 list=$(jq -r '.[] | select(.draft or .prerelease | not)
@@ -36,28 +42,28 @@ list=$(jq -r '.[] | select(.draft or .prerelease | not)
   | .assets[] | select(.name | endswith(".deb"))
   | [$tag, .name, .browser_download_url, $bundle] | @tsv' "$work/releases.json")
 
-# verify everything before the repository changes
-debs=()
+# one package at a time: many new ones would not fit on the disk together.
+# Nothing is added before its attestation is verified.
+failed=0
 while IFS=$'\t' read -r tag name url bundle; do
   [[ -n $tag ]] || continue
   [[ $name =~ ^([a-z0-9][a-z0-9+.-]*)_([A-Za-z0-9.+~-]+)_(all|amd64|arm64)\.deb$ ]] ||
-    { echo "bad asset name: $name" >&2; exit 1; }
+    { echo "bad asset name: $name" >&2; failed=1; continue; }
   # published already: do not download it again
   if stale "${BASH_REMATCH[1]}" "${BASH_REMATCH[3]}" "${BASH_REMATCH[2]}"; then continue; fi
-  dir=$work/${#debs[@]}
-  mkdir "$dir"
-  fetch -o "$dir/attestations.jsonl" "$bundle"
-  fetch -o "$dir/$name" "$url"
-  gh attestation verify "$dir/$name" --repo "$repo" \
-    --bundle "$dir/attestations.jsonl" \
-    --signer-workflow "$repo/.github/workflows/release.yml" \
-    --source-ref refs/heads/main \
-    --deny-self-hosted-runners >/dev/null
-  debs+=("$dir/$name")
-done <<< "$list"
-
-failed=0
-for deb in "${debs[@]}"; do
+  rm -rf "$work/pkg"
+  mkdir "$work/pkg"
+  deb=$work/pkg/$name
+  if ! { fetch -o "$work/pkg/attestations.jsonl" "$bundle" && fetch -o "$deb" "$url" &&
+    gh attestation verify "$deb" --repo "$repo" \
+      --bundle "$work/pkg/attestations.jsonl" \
+      --signer-workflow "$repo/.github/workflows/release.yml" \
+      --source-ref refs/heads/main \
+      --deny-self-hosted-runners >/dev/null; }; then
+    echo "not verified: $tag $name" >&2
+    failed=1
+    continue
+  fi
   pkg=$(dpkg-deb -f "$deb" Package)
   new=$(dpkg-deb -f "$deb" Version)
   arch=$(dpkg-deb -f "$deb" Architecture)
@@ -86,5 +92,5 @@ for deb in "${debs[@]}"; do
   # stable URL to set up a new machine
   if [[ $pkg == kiefer-repo ]]; then install -m 644 "$deb" "$web/kiefer-repo.deb"; fi
   echo "published $pkg $new $arch"
-done
+done <<< "$list"
 exit "$failed"

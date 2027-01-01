@@ -26,6 +26,8 @@
 
 ### Changed
 
+- CI splits installs and arm64 builds into four parts.
+- The server publishes one package at a time and reads every release.
 - One CI install job per Debian release and one release job per package.
 - The server accepts packages up to 2 GB and can use a separate volume.
 - The update check follows new and expired Ubuntu LTS releases.
