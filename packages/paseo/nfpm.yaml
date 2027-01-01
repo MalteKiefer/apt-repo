@@ -1,6 +1,6 @@
 # metadata only: build.sh takes over the upstream .deb
 name: paseo
-version: 0.23.2
+version: 0.23.3
 description: "Orchestrate multiple coding agents from desktop and mobile"
 homepage: https://github.com/getpaseo/paseo
 license: custom

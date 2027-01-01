@@ -191,7 +191,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`opensnitch`](https://github.com/evilsocket/opensnitch) | 1.8.0 | "OpenSnitch is a GNU/Linux interactive application firewall inspired by Little" |
 | [`pake-plus`](https://github.com/Sjj1024/PakePlus) | 2.2.8 | "Turn any webpage/HTML/Vue/React and so on into desktop and mobile app under 5M" |
 | [`pandoc`](https://pandoc.org) | 3.15 | Document converter |
-| [`paseo`](https://github.com/getpaseo/paseo) | 0.23.2 | "Orchestrate multiple coding agents from desktop and mobile" |
+| [`paseo`](https://github.com/getpaseo/paseo) | 0.23.3 | "Orchestrate multiple coding agents from desktop and mobile" |
 | [`phonebox`](https://github.com/ersinkoc/phonebox) | 0.13.11 | "Turn an old Android phone into a desk panel and touch control deck for Windows" |
 | [`picgo`](https://github.com/Molunerfinn/PicGo) | 3.1.0 | "rocket The Ultimate Image Uploader for Efficient Creators. Supports Obsidian" |
 | [`picoclaw`](https://github.com/sipeed/picoclaw) | 0.3.1 | "Tiny, Fast, and Deployable anywhere - automate the mundane, unleash your" |
