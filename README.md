@@ -47,6 +47,9 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 ## Packages
 
 <!-- packages:start -->
+<details>
+<summary>Show all 202 packages</summary>
+
 | Package | Version | Description |
 |---|---|---|
 | [`affine`](https://affine.pro) | 0.27.5 | Workspace for documents and whiteboards |
@@ -251,6 +254,8 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`zen-browser`](https://zen-browser.app) | 1.28b | Firefox based web browser, repackaged from the upstream release |
 | [`zero-claw`](https://github.com/zeroclaw-labs/zeroclaw) | 0.9.1 | "Fast, small, and fully autonomous AI personal assistant infrastructure, any OS" |
 | [`zoxide`](https://github.com/ajeetdsouza/zoxide) | 0.11.0 | Smarter cd command |
+
+</details>
 <!-- packages:end -->
 
 Not installable on every release: `aw-tauri`, `switch-hosts` and `tidal-hifi`
