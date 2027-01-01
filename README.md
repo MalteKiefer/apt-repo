@@ -48,7 +48,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 
 <!-- packages:start -->
 <details>
-<summary>Show all 202 packages</summary>
+<summary>Show all 208 packages</summary>
 
 | Package | Version | Description |
 |---|---|---|
