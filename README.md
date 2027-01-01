@@ -115,7 +115,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`git-delta`](https://github.com/dandavison/delta) | 0.26.3 | "An interface for git, diff, blame, grep/ripgrep, and local code review" |
 | [`golangci-lint`](https://github.com/golangci/golangci-lint) | 2.16.0 | "Fast linters runner for Go" |
 | [`goose`](https://github.com/aaif-goose/goose) | 1.64.0 | "an open source, extensible AI agent that goes beyond code suggestions" |
-| [`gopeed`](https://gopeed.com) | 2.0.0 | Download manager |
+| [`gopeed`](https://gopeed.com) | 2.1.0 | Download manager |
 | [`goreleaser`](https://github.com/goreleaser/goreleaser) | 2.20.7 | "Release engineering, simplified" |
 | [`grpcurl`](https://github.com/fullstorydev/grpcurl) | 1.9.4 | curl for gRPC servers |
 | [`grype`](https://github.com/anchore/grype) | 0.124.0 | "A vulnerability scanner for container images and filesystems" |
