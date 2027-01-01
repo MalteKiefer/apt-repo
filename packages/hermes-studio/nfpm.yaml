@@ -1,6 +1,6 @@
 # metadata only: build.sh takes over the upstream .deb
 name: hermes-studio
-version: 0.8.51
+version: 0.8.52
 description: "Ekko Studio is a local-first AI workspace for multi-agent chat, coding, and"
 homepage: https://github.com/EKKOLearnAI/ekko-studio
 license: MIT
