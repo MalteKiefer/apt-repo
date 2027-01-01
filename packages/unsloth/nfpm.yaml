@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: unsloth
+version: 0.1.945-beta
+description: "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4"
+homepage: https://github.com/unslothai/unsloth
+license: Apache-2.0

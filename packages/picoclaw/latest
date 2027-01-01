@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh sipeed/picoclaw picoclaw_x86_64.deb picoclaw_aarch64.deb

@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: nebula-graph
+version: 3.8.0
+description: "A distributed, fast open-source graph database featuring horizontal scalability"
+homepage: https://github.com/vesoft-inc/nebula
+license: Apache-2.0

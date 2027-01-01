@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh Flowseal/tg-ws-proxy TgWsProxy_linux_amd64.deb

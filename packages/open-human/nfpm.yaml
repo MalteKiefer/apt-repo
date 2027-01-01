@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: open-human
+version: 0.64.15
+description: "The fastest, cheapest, most efficient open-source agent harness. Run more than"
+homepage: https://github.com/tinyhumansai/openhuman
+license: GPL-3.0

@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: nectarlink
+version: 0.1.8
+description: "Your Android phone and your PC, working as one. Windows, Mac and Linux"
+homepage: https://github.com/thtbee/nectarlink
+license: GPL-3.0

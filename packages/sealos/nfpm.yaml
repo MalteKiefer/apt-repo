@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: sealos
+version: 5.2.0
+description: "Deploy real projects from GitHub or your AI coding agent, then keep them"
+homepage: https://github.com/labring/sealos
+license: custom

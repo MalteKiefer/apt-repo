@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: open-pencil
+version: 0.19.0
+description: "AI-native design editor. Open-source Figma alternative"
+homepage: https://github.com/open-pencil/open-pencil
+license: MIT

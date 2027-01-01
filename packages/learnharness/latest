@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh amosblomqvist/learnharness LearnHarness-@-amd64.deb

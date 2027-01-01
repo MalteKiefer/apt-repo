@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: dev-sidecar
+version: 2.3.5
+description: "githubgithubgit clonegit releasestackoverflow"
+homepage: https://github.com/docmirror/dev-sidecar
+license: MPL-2.0

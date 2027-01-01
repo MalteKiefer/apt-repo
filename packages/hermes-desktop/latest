@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh fathah/hermes-desktop hermes-desktop_@_amd64.deb

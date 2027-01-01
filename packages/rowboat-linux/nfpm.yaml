@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: rowboat-linux
+version: 1.1.4
+description: "Your agent team, in one group chat"
+homepage: https://github.com/rowboatlabs/rowboat
+license: Apache-2.0

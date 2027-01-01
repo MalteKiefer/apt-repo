@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: sops
+version: 3.13.3
+description: "Simple and flexible tool for managing secrets"
+homepage: https://github.com/getsops/sops
+license: MPL-2.0

@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: cc-switch
+version: 4.0.67
+description: "A cross-platform desktop All-in-One assistant for Claude Code, Codex"
+homepage: https://github.com/farion1231/cc-switch
+license: MIT

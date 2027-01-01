@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: nats-server
+version: 2.15.4
+description: "High-Performance server for NATS.io, the cloud and edge native messaging system"
+homepage: https://github.com/nats-io/nats-server
+license: Apache-2.0

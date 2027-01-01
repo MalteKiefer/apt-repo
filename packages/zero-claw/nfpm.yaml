@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: zero-claw
+version: 0.9.1
+description: "Fast, small, and fully autonomous AI personal assistant infrastructure, any OS"
+homepage: https://github.com/zeroclaw-labs/zeroclaw
+license: Apache-2.0

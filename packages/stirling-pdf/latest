@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh Stirling-Tools/Stirling-PDF Stirling-PDF-linux-x86_64.deb

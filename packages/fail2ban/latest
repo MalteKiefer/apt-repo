@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh fail2ban/fail2ban fail2ban_@-1.upstream2_all.deb

@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh tiny-craft/tiny-rdm tiny-rdm_@_linux_amd64_webkit2_41.deb

@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: onyx
+version: 6.0.4
+description: "Open Source AI Platform - AI Chat with advanced features that works with every"
+homepage: https://github.com/onyx-dot-app/onyx
+license: custom

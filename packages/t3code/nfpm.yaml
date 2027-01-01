@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: t3code
+version: 0.1.18
+description: "The best way to control Claude Code, Codex and more from any computer or phone"
+homepage: https://github.com/pingdotgg/t3code
+license: MIT

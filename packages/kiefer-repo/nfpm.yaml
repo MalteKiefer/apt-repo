@@ -1,6 +1,6 @@
 name: kiefer-repo
 arch: all
-version: 1.1.0
+version: 1.2.0
 maintainer: Kiefer Networks <apt@kiefer-networks.de>
 description: APT source and signing key for repo.kiefer-networks.de
 homepage: https://github.com/MalteKiefer/apt-repo

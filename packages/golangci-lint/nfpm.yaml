@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: golangci-lint
+version: 2.16.0
+description: "Fast linters runner for Go"
+homepage: https://github.com/golangci/golangci-lint
+license: GPL-3.0

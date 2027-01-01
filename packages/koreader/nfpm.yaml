@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: koreader
+version: 2026.07.1
+description: "An ebook reader application supporting PDF, DjVu, EPUB, FB2 and many more"
+homepage: https://github.com/koreader/koreader
+license: AGPL-3.0

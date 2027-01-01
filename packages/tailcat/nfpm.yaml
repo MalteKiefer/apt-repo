@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: tailcat
+version: 0.8.0
+description: "like netcat, but over Tailscale's data plane, without Tailscale's control plane"
+homepage: https://github.com/tailscale/tailcat
+license: BSD-3-Clause

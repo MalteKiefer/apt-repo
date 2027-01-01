@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh putyy/res-downloader res-downloader_@_linux_amd64.deb res-downloader_@_linux_arm64.deb

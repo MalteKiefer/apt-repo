@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: meilisearch
+version: 1.60.2
+description: "A lightning-fast search engine API bringing AI-powered hybrid search to your"
+homepage: https://github.com/meilisearch/meilisearch
+license: custom

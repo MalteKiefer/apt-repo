@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: sst
+version: 4.17.2
+description: "Build full-stack apps on your own infrastructure"
+homepage: https://github.com/anomalyco/sst
+license: MIT

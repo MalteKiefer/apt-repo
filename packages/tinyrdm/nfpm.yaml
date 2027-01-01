@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: tinyrdm
+version: 1.2.7
+description: "Tiny RDM (Tiny Redis Desktop Manager) - A modern, colorful, super lightweight"
+homepage: https://github.com/tiny-craft/tiny-rdm
+license: GPL-3.0

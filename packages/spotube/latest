@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh team-spotube/spotube Spotube-linux-x86_64.deb Spotube-linux-aarch64.deb

@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: kiri
+version: 0.3.4
+description: "A drop-in Rust container runtime and free Docker alternative, with full Docker"
+homepage: https://github.com/libracoder/kiri
+license: Apache-2.0

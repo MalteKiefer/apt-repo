@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: rscode
+version: 1.151.0.6
+description: "Visual Studio Code, rebuilt in Rust"
+homepage: https://github.com/rokartur/rscode
+license: Apache-2.0

@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh milind-soni/OpenMausBot OpenMausBot-@-amd64.deb

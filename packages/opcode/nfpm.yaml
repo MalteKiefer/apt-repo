@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: opcode
+version: 0.2.0
+description: "A powerful GUI app and Toolkit for Claude Code - Create custom agents, manage"
+homepage: https://github.com/winfunc/opcode
+license: AGPL-3.0

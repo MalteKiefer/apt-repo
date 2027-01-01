@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh isl-org/Open3D open3d-viewer-@-Linux.deb

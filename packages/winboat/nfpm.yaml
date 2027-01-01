@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: winboat
+version: 0.9.2
+description: "Run Windows apps on Linux with seamless integration"
+homepage: https://github.com/winboat-org/winboat
+license: MIT

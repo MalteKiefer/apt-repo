@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: cindy
+version: 0.1.218
+description: "Consider it done. The open-source AI agent that works out of the box AI Agent"
+homepage: https://github.com/makecindy/cindy
+license: Apache-2.0

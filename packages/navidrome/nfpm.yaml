@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: navidrome
+version: 0.66.0
+description: "Your Personal Streaming Service"
+homepage: https://github.com/navidrome/navidrome
+license: GPL-3.0

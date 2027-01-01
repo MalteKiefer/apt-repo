@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: marktext
+version: 0.24.0
+description: "A simple and elegant markdown editor, available for Linux, macOS and Windows"
+homepage: https://github.com/marktext/marktext
+license: MIT

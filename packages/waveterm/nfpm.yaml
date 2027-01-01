@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: waveterm
+version: 0.14.5
+description: "An open-source, AI-integrated, cross-platform terminal for seamless workflows"
+homepage: https://github.com/wavetermdev/waveterm
+license: Apache-2.0

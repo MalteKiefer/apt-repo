@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh listen1/listen1_desktop listen1_@_linux_amd64.deb

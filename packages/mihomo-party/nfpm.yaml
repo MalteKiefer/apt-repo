@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: mihomo-party
+version: 2.0.6
+description: "electron Another Mihomo GUI"
+homepage: https://github.com/mihomo-party-org/clash-party
+license: GPL-3.0

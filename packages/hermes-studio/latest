@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh EKKOLearnAI/ekko-studio Ekko.Studio-@-amd64.deb

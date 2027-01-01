@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: litestream
+version: 0.5.22
+description: "Streaming replication for SQLite"
+homepage: https://github.com/benbjohnson/litestream
+license: Apache-2.0

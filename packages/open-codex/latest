@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh lidge-jun/opencodex OpenCodex-@-linux-amd64.deb

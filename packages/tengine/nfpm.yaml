@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: tengine
+version: 3.2.1
+description: "A high-performance web server and reverse proxy, 100 compatible with nginx"
+homepage: https://github.com/alibaba/tengine
+license: BSD-2-Clause

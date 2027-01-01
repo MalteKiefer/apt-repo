@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: hex
+version: 3.9.1
+description: "Local voice dictation for mac, windows and linux"
+homepage: https://github.com/anomalyco/hex
+license: MIT

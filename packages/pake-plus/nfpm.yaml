@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: pake-plus
+version: 2.2.8
+description: "Turn any webpage/HTML/Vue/React and so on into desktop and mobile app under 5M"
+homepage: https://github.com/Sjj1024/PakePlus
+license: MIT

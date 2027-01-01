@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: fastfetch
+version: 2.74.0
+description: "A maintained, feature-rich and performance oriented, neofetch like system"
+homepage: https://github.com/fastfetch-cli/fastfetch
+license: MIT

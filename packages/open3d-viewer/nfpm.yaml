@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: open3d-viewer
+version: 0.20.0
+description: "Open3D A Modern Library for 3D Data Processing"
+homepage: https://github.com/isl-org/Open3D
+license: custom

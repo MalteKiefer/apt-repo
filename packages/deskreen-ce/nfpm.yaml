@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: deskreen-ce
+version: 3.2.16
+description: "Deskreen turns any device with a web browser into a secondary screen for your"
+homepage: https://github.com/pavlobu/deskreen
+license: AGPL-3.0

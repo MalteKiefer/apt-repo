@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh dragonflydb/dragonfly dragonfly_amd64.deb dragonfly_arm64.deb

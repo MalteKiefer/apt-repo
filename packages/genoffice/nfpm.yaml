@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: genoffice
+version: 0.15.1296
+description: "Free, open-source AI Office suite Docs, Sheets, Slides, PDF, Markdown and HTML"
+homepage: https://github.com/genspark-ai/genoffice
+license: Apache-2.0

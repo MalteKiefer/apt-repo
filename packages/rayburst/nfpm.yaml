@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: rayburst
+version: 4.1.4
+description: "Redefining the open-source download manager"
+homepage: https://github.com/AnInsomniacy/rayburst
+license: MIT

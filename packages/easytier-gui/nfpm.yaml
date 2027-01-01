@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: easytier-gui
+version: 2.7.2
+description: "A simple, decentralized mesh VPN with WireGuard support"
+homepage: https://github.com/EasyTier/EasyTier
+license: LGPL-3.0

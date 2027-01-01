@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh jpillora/chisel chisel_@_linux_amd64.deb chisel_@_linux_arm64.deb

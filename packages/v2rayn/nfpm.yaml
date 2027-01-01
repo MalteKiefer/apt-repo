@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: v2rayn
+version: 7.25.6
+description: "A GUI client for Windows, Linux and macOS, support Xray and sing-box and others"
+homepage: https://github.com/2dust/v2rayN
+license: GPL-3.0

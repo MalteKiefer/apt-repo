@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: misterdownloadmanager
+version: 0.6.1
+description: "misterdownloadmanager The ultimate open-source, clean-room download manager"
+homepage: https://github.com/anefzaoui/misterdownloadmanager
+license: GPL-3.0

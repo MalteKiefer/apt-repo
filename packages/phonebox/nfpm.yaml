@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: phonebox
+version: 0.13.11
+description: "Turn an old Android phone into a desk panel and touch control deck for Windows"
+homepage: https://github.com/ersinkoc/phonebox
+license: MIT

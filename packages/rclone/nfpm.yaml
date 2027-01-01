@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: rclone
+version: 1.76.1
+description: "rsync for cloud storage - Google Drive, S3, Dropbox, Backblaze B2, One Drive"
+homepage: https://github.com/rclone/rclone
+license: MIT

@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh komi-store/komi-store komi-store_@-@_amd64.deb

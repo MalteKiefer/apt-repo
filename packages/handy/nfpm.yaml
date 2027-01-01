@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: handy
+version: 0.10.3
+description: "A free, open source, and extensible speech-to-text application that works"
+homepage: https://github.com/cjpais/Handy
+license: MIT

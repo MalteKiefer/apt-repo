@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh golangci/golangci-lint golangci-lint-@-linux-amd64.deb

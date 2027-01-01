@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: voicestudio-electron
+version: 0.6.3
+description: "VoiceStudio is the open-source, fully-local ElevenLabs alternative - voice"
+homepage: https://github.com/debpalash/VoiceStudio
+license: AGPL-3.0

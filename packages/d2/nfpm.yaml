@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: d2
+version: 0.12.2
+description: "D2 is a modern diagram scripting language that turns text to diagrams"
+homepage: https://github.com/d2lang/d2
+license: MPL-2.0

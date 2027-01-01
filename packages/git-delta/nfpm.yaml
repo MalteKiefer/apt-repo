@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: git-delta
+version: 0.26.3
+description: "An interface for git, diff, blame, grep/ripgrep, and local code review"
+homepage: https://github.com/dandavison/delta
+license: MIT

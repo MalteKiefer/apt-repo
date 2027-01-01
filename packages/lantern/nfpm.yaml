@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: lantern
+version: 11.0.1
+description: "Open-source VPN for speed, privacy, and censorship circumvention. Free to"
+homepage: https://github.com/getlantern/lantern
+license: GPL-3.0

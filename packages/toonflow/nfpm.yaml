@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: toonflow
+version: 2.2.0
+description: "Toonflow AI AI Agent MCP Open-source AI short drama and motion comic creation"
+homepage: https://github.com/HBAI-Ltd/Toonflow-app
+license: MIT

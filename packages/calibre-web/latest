@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh janeczku/calibre-web calibre-web_@_v2_amd64.deb calibre-web_@_V2_arm64.deb
