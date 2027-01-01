@@ -138,7 +138,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`karing`](https://github.com/KaringX/karing) | 1.2.29+3212 | "Proxy utility with routing rules for clash and sing-box" |
 | [`kazumi`](https://github.com/Predidit/Kazumi) | 2.5.2 | "Kazumi" |
 | [`kiefer-repo`](https://github.com/MalteKiefer/apt-repo) | 1.3.0 | APT source and signing key for repo.kiefer-networks.de |
-| [`kiri`](https://github.com/libracoder/kiri) | 0.3.4 | "A drop-in Rust container runtime and free Docker alternative, with full Docker" |
+| [`kiri`](https://github.com/libracoder/kiri) | 0.4.0 | "A drop-in Rust container runtime and free Docker alternative, with full Docker" |
 | [`komi-store`](https://github.com/komi-store/komi-store) | 1.9.4 | "A free, open-source app store for developers' releases on GitHub, Codeberg" |
 | [`koodo-reader`](https://github.com/koodo-reader/koodo-reader) | 2.5.1 | "A modern ebook manager and reader with sync and backup capacities for Windows" |
 | [`koreader`](https://github.com/koreader/koreader) | 2026.07.1 | "An ebook reader application supporting PDF, DjVu, EPUB, FB2 and many more" |
