@@ -3,6 +3,8 @@
 # packages/<name>/latest that prints the version, then sha256sum lines.
 #   update.sh        list outdated packages
 #   update.sh --pr   open a pull request per update, merge it when checks pass
+# PR_TOKEN opens the pull request: one opened with GITHUB_TOKEN gets its checks
+# held until somebody approves them, and the merge is refused.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 failed=0 merged=0
@@ -17,16 +19,13 @@ propose() { # branch title body command...: run the command, then PR, test and m
   scripts/readme.sh
   git commit -qam "$title"
   git push -q origin "$branch"
-  gh pr create --head "$branch" --title "$title" --body "$body"
-  # pushes made with GITHUB_TOKEN start no workflows, so start them by hand
-  gh workflow run ci.yml --ref "$branch"
-  gh workflow run codeql.yml --ref "$branch"
+  GH_TOKEN=$PR_TOKEN gh pr create --head "$branch" --title "$title" --body "$body"
   sleep 30
   # watch the runs themselves: the required check appears only after the install jobs
   local workflow id
   for workflow in ci.yml codeql.yml; do
-    id=$(gh run list --workflow "$workflow" --branch "$branch" --event workflow_dispatch \
-      --limit 1 --json databaseId --jq '.[0].databaseId')
+    id=$(gh run list --workflow "$workflow" --branch "$branch" --event pull_request \
+      --commit "$(git rev-parse HEAD)" --limit 1 --json databaseId --jq '.[0].databaseId')
     gh run watch "$id" --exit-status --interval 30 >/dev/null
   done
   gh pr merge "$branch" --squash --delete-branch --match-head-commit "$(git rev-parse HEAD)"
@@ -51,6 +50,7 @@ try() {
 }
 
 mode=${1:-}
+if [[ $mode == --pr ]]; then : "${PR_TOKEN:?set the repository secret PR_TOKEN}"; fi
 
 for latest in packages/*/latest; do
   [[ -x $latest ]] || continue

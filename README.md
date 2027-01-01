@@ -287,6 +287,11 @@ Upstream's packages hold less than Debian's: `fzf` has no key bindings or
    upstream version.
 2. The same run waits for CI and CodeQL, merges and starts `release.yml`. A
    failure opens an issue.
+
+   The pull request is opened with the secret `PR_TOKEN`, a fine-grained
+   personal access token for this repository with "Pull requests: write" only.
+   With `GITHUB_TOKEN` GitHub would hold the checks until somebody approves
+   them. Renew the token before it expires.
 3. The server picks up the release within the hour.
 4. Machines install it through `unattended-upgrades`.
 
