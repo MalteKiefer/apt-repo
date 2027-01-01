@@ -133,7 +133,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`hyperfine`](https://github.com/sharkdp/hyperfine) | 2.0.0 | "A command-line benchmarking tool" |
 | [`jan`](https://jan.ai) | 0.8.8 | Run language models locally |
 | [`jdownloader`](https://jdownloader.org) | 1.0.0 | Launcher for JDownloader 2, downloads the program from its vendor on first start |
-| [`joplin`](https://joplinapp.org) | 3.7.27 | Note taking |
+| [`joplin`](https://joplinapp.org) | 3.7.28 | Note taking |
 | [`k9s`](https://k9scli.io) | 0.60.0 | Terminal UI for Kubernetes |
 | [`karing`](https://github.com/KaringX/karing) | 1.2.29+3212 | "Proxy utility with routing rules for clash and sing-box" |
 | [`kazumi`](https://github.com/Predidit/Kazumi) | 2.5.2 | "Kazumi" |
