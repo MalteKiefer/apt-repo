@@ -124,7 +124,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`headscale`](https://headscale.net) | 0.29.9 | Self hosted Tailscale control server |
 | [`helix`](https://github.com/helix-editor/helix) | 25.7.1 | "Post-modern modal text editor" |
 | [`hermes-desktop`](https://github.com/fathah/hermes-desktop) | 0.8.0 | "Desktop Companion for Hermes Agent" |
-| [`hermes-studio`](https://github.com/EKKOLearnAI/ekko-studio) | 0.8.51 | "Ekko Studio is a local-first AI workspace for multi-agent chat, coding, and" |
+| [`hermes-studio`](https://github.com/EKKOLearnAI/ekko-studio) | 0.8.52 | "Ekko Studio is a local-first AI workspace for multi-agent chat, coding, and" |
 | [`heroic`](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) | 2.22.4 | "A games launcher for GOG, Amazon and Epic Games for Linux, Windows and macOS" |
 | [`hex`](https://github.com/anomalyco/hex) | 3.9.1 | "Local voice dictation for mac, windows and linux" |
 | [`hiddify`](https://github.com/hiddify/hiddify-app) | 6.4.0 | "Multi-platform auto-proxy client, supporting Sing-box, X-ray, TUIC, Hysteria" |
