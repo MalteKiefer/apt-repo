@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: wox
+version: 2.5.4
+description: "A cross-platform launcher that simply works"
+homepage: https://github.com/Wox-launcher/Wox
+license: GPL-3.0

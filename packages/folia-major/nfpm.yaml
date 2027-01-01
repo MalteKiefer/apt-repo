@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: folia-major
+version: 0.8.6
+description: "/navidrome/ A multi-platform music player for local files, Navidrome, and"
+homepage: https://github.com/chthollyphile/folia-major
+license: AGPL-3.0

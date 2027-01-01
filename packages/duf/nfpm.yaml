@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: duf
+version: 0.9.1
+description: "Disk Usage/Free Utility - a better 'df' alternative"
+homepage: https://github.com/muesli/duf
+license: custom

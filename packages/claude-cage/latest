@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh Lee-xeo/Claude-Cage Cage-@-linux-amd64.deb

@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: openchamber
+version: 2.12.1
+description: "Open-source workspace for AI coding agents. Work with one agent or coordinate"
+homepage: https://github.com/openchamber/openchamber
+license: MIT

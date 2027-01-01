@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: vidbee
+version: 2.6.1
+description: "Download video and audio from 1000+ sites, transcribe locally with speaker"
+homepage: https://github.com/nexmoe/VidBee
+license: MIT

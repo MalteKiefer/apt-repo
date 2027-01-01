@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: codex-plus-plus
+version: 2.9.29
+description: "An enhanced tool for CodexApp, striving to make Codex better to use and more"
+homepage: https://github.com/BigPizzaV3/CodexPlusPlus
+license: AGPL-3.0

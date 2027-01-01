@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: clash-verge
+version: 2.6.0
+description: "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux"
+homepage: https://github.com/clash-verge-rev/clash-verge-rev
+license: GPL-3.0

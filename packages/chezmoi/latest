@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh twpayne/chezmoi chezmoi_@_linux_amd64.deb chezmoi_@_linux_arm64.deb

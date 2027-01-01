@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: mediamtx
+version: 1.23.0
+description: "Ready-to-use Media-over-QUIC / SRT / WebRTC / RTSP / RTMP / LL-HLS / MPEG-TS /"
+homepage: https://github.com/bluenviron/mediamtx
+license: MIT

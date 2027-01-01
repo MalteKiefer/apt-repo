@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh Sjj1024/PakePlus PakePlus_@_amd64.deb

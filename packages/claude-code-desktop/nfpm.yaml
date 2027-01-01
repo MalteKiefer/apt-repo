@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: claude-code-desktop
+version: 0.9.6
+description: "Claude Code / AI Agent Agent Git Worktree DiffComputer Use H5 Local-first"
+homepage: https://github.com/NanmiCoder/cc-haha
+license: custom

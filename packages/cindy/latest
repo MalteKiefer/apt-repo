@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh makecindy/cindy cindy-@-linux-x64-global.deb

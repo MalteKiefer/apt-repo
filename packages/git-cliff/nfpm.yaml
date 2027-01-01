@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: git-cliff
+version: 2.14.2
+description: "A highly customizable Changelog Generator that follows Conventional Commit"
+homepage: https://github.com/orhun/git-cliff
+license: Apache-2.0

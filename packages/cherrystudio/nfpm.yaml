@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: cherrystudio
+version: 2.2.12
+description: "Open-source AI workspace for multi-model chat and workflow automation. Build AI"
+homepage: https://github.com/CherryHQ/cherry-studio
+license: AGPL-3.0

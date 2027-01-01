@@ -44,7 +44,11 @@ jobs:
       - name: Install
         env:
           RELEASE: ${{ matrix.release }}
-        run: scripts/test-install.sh "debian:$RELEASE"
+        run: |
+          # Debian kernels have no such restriction; the containers see the runner's,
+          # and install scripts then fail as they would not on Debian
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          scripts/test-install.sh "debian:$RELEASE"
 
   arm64:
     name: Build arm64 (${{ matrix.shard }})

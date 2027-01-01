@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: dbx
+version: 0.6.86
+description: "lightweight cross-platform database client for 100+ databases, including MySQL"
+homepage: https://github.com/t8y2/dbx
+license: Apache-2.0

@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh labring/sealos sealos_@_linux_amd64.deb sealos_@_linux_arm64.deb

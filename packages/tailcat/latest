@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh tailscale/tailcat tailcat_@_linux_amd64.deb tailcat_@_linux_arm64.deb

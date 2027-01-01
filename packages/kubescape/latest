@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh kubescape/kubescape kubescape_@_linux_amd64.deb kubescape_@_linux_arm64.deb

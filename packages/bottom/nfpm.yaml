@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: bottom
+version: 0.16.1
+description: "Yet another cross-platform graphical process/system monitor"
+homepage: https://github.com/ClementTsang/bottom
+license: MIT

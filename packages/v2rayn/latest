@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh 2dust/v2rayN v2rayN-linux-64.deb

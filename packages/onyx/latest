@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh onyx-dot-app/onyx Onyx_amd64.deb Onyx_arm64.deb

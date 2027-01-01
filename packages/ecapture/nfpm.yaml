@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: ecapture
+version: 2.12.2
+description: "Capture SSL/TLS plaintext with eBPF-no MITM proxy or custom CA installation"
+homepage: https://github.com/gojue/ecapture
+license: Apache-2.0

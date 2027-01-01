@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: blinko
+version: 1.8.9
+description: "An open-source, self-hosted personal AI note tool prioritizing privacy, built"
+homepage: https://github.com/blinkospace/blinko
+license: GPL-3.0

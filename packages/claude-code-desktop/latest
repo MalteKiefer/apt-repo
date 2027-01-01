@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh NanmiCoder/cc-haha Claude-Code-Haha-@-Linux-x64.deb

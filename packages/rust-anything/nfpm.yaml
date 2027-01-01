@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: rust-anything
+version: 6.5.0
+description: "Rewrite your app in Rust, piece by piece, checked against the original at every"
+homepage: https://github.com/erkamyaman/rust-anything
+license: MIT

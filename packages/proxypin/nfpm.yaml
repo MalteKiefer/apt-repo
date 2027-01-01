@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: proxypin
+version: 1.4.2
+description: "Open source free capture HTTP(S) traffic software ProxyPin, supporting full"
+homepage: https://github.com/wanghongenpin/proxypin
+license: Apache-2.0

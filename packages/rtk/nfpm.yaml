@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: rtk
+version: 1.4.0
+description: "CLI proxy that reduces LLM token consumption by 60-90 on common dev commands"
+homepage: https://github.com/rtk-ai/rtk
+license: Apache-2.0

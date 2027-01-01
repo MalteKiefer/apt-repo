@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh fastfetch-cli/fastfetch fastfetch-linux-amd64.deb fastfetch-linux-aarch64.deb

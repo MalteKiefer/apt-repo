@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: yaak
+version: 2026.9.1
+description: "The most intuitive desktop API client. Organize and execute REST, GraphQL"
+homepage: https://github.com/mountain-loop/yaak
+license: MIT

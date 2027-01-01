@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh pingdotgg/t3code T3-Code-@-amd64.deb

@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: escrcpy
+version: 3.3.1
+description: "Display and control your Android device graphically with scrcpy"
+homepage: https://github.com/viarotel-org/escrcpy
+license: Apache-2.0

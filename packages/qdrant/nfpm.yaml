@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: qdrant
+version: 1.21.0
+description: "Qdrant - High-performance, massive-scale Vector Database and Vector Search"
+homepage: https://github.com/qdrant/qdrant
+license: Apache-2.0

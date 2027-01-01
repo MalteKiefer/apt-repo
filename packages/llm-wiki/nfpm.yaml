@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: llm-wiki
+version: 0.6.13
+description: "LLM Wiki is a cross-platform desktop application that turns your documents into"
+homepage: https://github.com/nashsu/llm_wiki
+license: custom

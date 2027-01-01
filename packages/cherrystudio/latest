@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh CherryHQ/cherry-studio Cherry-Studio-@-linux-x64.deb

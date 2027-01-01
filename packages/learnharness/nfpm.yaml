@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: learnharness
+version: 0.9.3
+description: "Agent harness for learning difficult things"
+homepage: https://github.com/amosblomqvist/learnharness
+license: AGPL-3.0

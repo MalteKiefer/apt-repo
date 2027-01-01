@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: auto-claude-ui
+version: 2.7.6
+description: "Autonomous multi-session AI coding"
+homepage: https://github.com/AndyMik90/Aperant
+license: AGPL-3.0

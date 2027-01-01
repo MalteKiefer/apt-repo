@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh genspark-ai/genoffice genoffice_@_amd64.deb

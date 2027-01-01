@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: flclash
+version: 0.9.7
+description: "A multi-platform proxy client based on ClashMeta,simple and easy to use"
+homepage: https://github.com/concord-net/FlClash
+license: GPL-3.0

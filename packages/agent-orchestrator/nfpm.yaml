@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: agent-orchestrator
+version: 0.16.3
+description: "Plan, run and supervise fleets of agents from task to merged PR. Desktop"
+homepage: https://github.com/OrchestratorInc/agent-orchestrator
+license: Apache-2.0

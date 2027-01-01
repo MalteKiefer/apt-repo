@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: open-generative-ai
+version: 2.1.0
+description: "Uncensored AI Image Video Generator - Free AI image video generation studio"
+homepage: https://github.com/Anil-matcha/Open-Generative-AI
+license: MIT

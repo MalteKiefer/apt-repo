@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh alibaba/tengine tengine_@-20261211083126.trixie_amd64.deb tengine_@-20261211083126.trixie_arm64.deb

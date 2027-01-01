@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: semaphore
+version: 2.20.26
+description: "Modern UI and powerful API for Ansible, Terraform/OpenTofu/Terragrunt"
+homepage: https://github.com/semaphoreui/semaphore
+license: MIT

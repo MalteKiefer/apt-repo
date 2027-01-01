@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh HBAI-Ltd/Toonflow-app toonflow-@-linux-x64.deb

@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: goose
+version: 1.64.0
+description: "an open source, extensible AI agent that goes beyond code suggestions"
+homepage: https://github.com/aaif-goose/goose
+license: Apache-2.0

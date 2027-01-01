@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh Heroic-Games-Launcher/HeroicGamesLauncher Heroic-@-linux-amd64.deb

@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh algerkong/AlgerMusicPlayer AlgerMusicPlayer-@-linux-amd64.deb

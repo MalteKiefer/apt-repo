@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: sculta
+version: 0.6.0
+description: "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative"
+homepage: https://github.com/wrong-nebula/sculta
+license: MIT

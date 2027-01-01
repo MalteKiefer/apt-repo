@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh Fincept-Corporation/FinceptTerminal FinceptTerminal-@-linux-x64.deb

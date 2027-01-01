@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh dyad-sh/dyad dyad_@_amd64.deb

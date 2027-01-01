@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: rustyfiles
+version: 1.3.5
+description: "A fast file manager for Windows and macOS that never freezes tabs, dual panes"
+homepage: https://github.com/gelenmedya/rustyfiles
+license: MIT

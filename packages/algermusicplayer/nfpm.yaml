@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: algermusicplayer
+version: 5.1.0
+description: "AlgerMusicPlayer"
+homepage: https://github.com/algerkong/AlgerMusicPlayer
+license: MIT

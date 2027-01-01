@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: stirling-pdf
+version: 3.6.3
+description: "1 PDF Application on GitHub that lets you edit PDFs on any device anywhere"
+homepage: https://github.com/Stirling-Tools/Stirling-PDF
+license: custom

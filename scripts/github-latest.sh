@@ -7,7 +7,7 @@ auth=()
 if [[ -n ${GH_TOKEN:-} ]]; then auth=(-H "Authorization: Bearer $GH_TOKEN"); fi
 release=$(curl -fsSL --proto '=https' --retry 3 "${auth[@]}" "https://api.github.com/repos/$1/releases/latest")
 tag=$(jq -er .tag_name <<< "$release")
-version=${tag#v}
+version=${tag#"${tag%%[0-9]*}"} # drop any prefix: v, desktop-v, core@
 echo "$version"
 shift
 for file in "$@"; do

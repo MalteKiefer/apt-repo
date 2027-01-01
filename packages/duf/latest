@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh muesli/duf duf_@_linux_amd64.deb duf_@_linux_arm64.deb

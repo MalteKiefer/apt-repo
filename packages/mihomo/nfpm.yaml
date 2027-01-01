@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: mihomo
+version: 1.19.36
+description: "A simple Python Pydantic model for Honkai Star Rail parsed data from the Mihomo"
+homepage: https://github.com/MetaCubeX/mihomo
+license: MIT

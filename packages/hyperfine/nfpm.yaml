@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: hyperfine
+version: 2.0.0
+description: "A command-line benchmarking tool"
+homepage: https://github.com/sharkdp/hyperfine
+license: Apache-2.0

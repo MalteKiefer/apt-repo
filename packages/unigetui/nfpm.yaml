@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: unigetui
+version: 2027.1.0
+description: "UniGetUI The Graphical Interface for your package managers. Could be terribly"
+homepage: https://github.com/Devolutions/UniGetUI
+license: MIT

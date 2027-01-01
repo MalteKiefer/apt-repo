@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh anefzaoui/misterdownloadmanager MisterDownloadManager-@-linux-x86_64.deb

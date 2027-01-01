@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: goreleaser
+version: 2.20.7
+description: "Release engineering, simplified"
+homepage: https://github.com/goreleaser/goreleaser
+license: MIT

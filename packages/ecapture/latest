@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh gojue/ecapture ecapture_v@_linux_amd64.deb ecapture_v@_linux_arm64.deb

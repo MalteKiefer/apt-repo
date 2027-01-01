@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: calibre-web
+version: 0.6.28
+description: "books Web app for browsing, reading and downloading eBooks stored in a Calibre"
+homepage: https://github.com/janeczku/calibre-web
+license: GPL-3.0

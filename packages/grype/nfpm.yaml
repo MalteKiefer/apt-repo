@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: grype
+version: 0.124.0
+description: "A vulnerability scanner for container images and filesystems"
+homepage: https://github.com/anchore/grype
+license: Apache-2.0

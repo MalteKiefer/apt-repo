@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: veracrypt
+version: 1.26.31
+description: "Disk encryption with strong security based on TrueCrypt"
+homepage: https://github.com/veracrypt/VeraCrypt
+license: custom

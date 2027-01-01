@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh mihomo-party-org/clash-party clash-party-linux-@-amd64.deb

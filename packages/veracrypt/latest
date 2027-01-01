@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+../../scripts/github-latest.sh veracrypt/VeraCrypt veracrypt-@-Debian-13-amd64.deb

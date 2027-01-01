@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: claude-cage
+version: 0.2.9
+description: "Cage Claude"
+homepage: https://github.com/Lee-xeo/Claude-Cage
+license: MIT

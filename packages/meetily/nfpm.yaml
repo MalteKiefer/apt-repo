@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: meetily
+version: 0.5.1
+description: "Privacy-first AI meeting note taker for Windows, macOS and Linux. Free, open"
+homepage: https://github.com/Zackriya-Solutions/meetily
+license: MIT

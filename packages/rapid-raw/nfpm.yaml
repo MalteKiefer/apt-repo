@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: rapid-raw
+version: 1.7.5
+description: "A beautiful, non-destructive, and GPU-accelerated RAW image editor built with"
+homepage: https://github.com/CyberTimon/RapidRAW
+license: AGPL-3.0

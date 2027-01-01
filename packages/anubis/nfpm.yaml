@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: anubis
+version: 1.29.1
+description: "Weighs the soul of incoming HTTP requests to stop AI crawlers"
+homepage: https://github.com/TecharoHQ/anubis
+license: MIT

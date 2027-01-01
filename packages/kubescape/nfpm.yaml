@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: kubescape
+version: 4.0.23
+description: "Kubescape is an open-source Kubernetes security platform for your IDE, CI/CD"
+homepage: https://github.com/kubescape/kubescape
+license: Apache-2.0

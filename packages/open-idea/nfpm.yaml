@@ -1,0 +1,6 @@
+# metadata only: build.sh takes over the upstream .deb
+name: open-idea
+version: 0.1.64
+description: "Open-source IDE with a workspace for running coding agents in parallel. Code"
+homepage: https://github.com/l0ng-ai/openidea
+license: Apache-2.0
