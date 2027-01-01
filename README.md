@@ -53,7 +53,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | Package | Version | Description |
 |---|---|---|
 | [`affine`](https://affine.pro) | 0.27.5 | Workspace for documents and whiteboards |
-| [`agent-canvas`](https://github.com/OpenHands/OpenHands) | 1.60.0 | "OpenHands AI-Driven Development" |
+| [`agent-canvas`](https://github.com/OpenHands/OpenHands) | 1.60.1 | "OpenHands AI-Driven Development" |
 | [`agent-orchestrator`](https://github.com/OrchestratorInc/agent-orchestrator) | 0.16.3 | "Plan, run and supervise fleets of agents from task to merged PR. Desktop" |
 | [`algermusicplayer`](https://github.com/algerkong/AlgerMusicPlayer) | 5.1.0 | "AlgerMusicPlayer" |
 | [`antigravity-tools`](https://github.com/lbjlaq/Antigravity-Manager) | 5.0.8 | "Professional Antigravity Account Manager Switcher. One-click seamless account" |
