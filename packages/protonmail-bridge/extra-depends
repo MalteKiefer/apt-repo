@@ -1,1 +1,1 @@
-libgl1
+libgl1, libxkbcommon0, libfontconfig1, libfreetype6, libgssapi-krb5-2
