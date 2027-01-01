@@ -26,6 +26,7 @@
 
 ### Changed
 
+- The install test uses a fresh container for every package. `bitwarden` and `dbgate` declare the libraries upstream left out, from their next version on.
 - CI splits installs and arm64 builds into four parts.
 - The server publishes one package at a time and reads every release.
 - One CI install job per Debian release and one release job per package.
