@@ -120,7 +120,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`goreleaser`](https://github.com/goreleaser/goreleaser) | 2.20.7 | "Release engineering, simplified" |
 | [`grpcurl`](https://github.com/fullstorydev/grpcurl) | 1.9.4 | curl for gRPC servers |
 | [`grype`](https://github.com/anchore/grype) | 0.124.0 | "A vulnerability scanner for container images and filesystems" |
-| [`handy`](https://github.com/cjpais/Handy) | 0.10.3 | "A free, open source, and extensible speech-to-text application that works" |
+| [`handy`](https://github.com/cjpais/Handy) | 0.10.4 | "A free, open source, and extensible speech-to-text application that works" |
 | [`headlamp`](https://headlamp.dev) | 0.47.0 | Kubernetes web UI as desktop app |
 | [`headscale`](https://headscale.net) | 0.29.9 | Self hosted Tailscale control server |
 | [`helix`](https://github.com/helix-editor/helix) | 25.7.1 | "Post-modern modal text editor" |
