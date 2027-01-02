@@ -127,7 +127,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`hermes-studio`](https://github.com/EKKOLearnAI/ekko-studio) | 0.8.52 | "Ekko Studio is a local-first AI workspace for multi-agent chat, coding, and" |
 | [`heroic`](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) | 2.22.4 | "A games launcher for GOG, Amazon and Epic Games for Linux, Windows and macOS" |
 | [`hex`](https://github.com/anomalyco/hex) | 3.9.1 | "Local voice dictation for mac, windows and linux" |
-| [`hiddify`](https://github.com/hiddify/hiddify-app) | 6.4.0 | "Multi-platform auto-proxy client, supporting Sing-box, X-ray, TUIC, Hysteria" |
+| [`hiddify`](https://github.com/hiddify/hiddify-app) | 6.5.0 | "Multi-platform auto-proxy client, supporting Sing-box, X-ray, TUIC, Hysteria" |
 | [`hugo`](https://gohugo.io) | 0.174.0 | Static site generator (extended) |
 | [`hurl`](https://github.com/Orange-OpenSource/hurl) | 8.1.0 | "Hurl, run and test HTTP requests with plain text" |
 | [`hyperfine`](https://github.com/sharkdp/hyperfine) | 2.0.0 | "A command-line benchmarking tool" |
