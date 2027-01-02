@@ -177,7 +177,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`onefetch`](https://github.com/o2sh/onefetch) | 3.6.0 | "Command-line Git information tool" |
 | [`onyx`](https://github.com/onyx-dot-app/onyx) | 6.0.4 | "Open Source AI Platform - AI Chat with advanced features that works with every" |
 | [`opcode`](https://github.com/winfunc/opcode) | 0.2.0 | "A powerful GUI app and Toolkit for Claude Code - Create custom agents, manage" |
-| [`open-codex`](https://github.com/lidge-jun/opencodex) | 2.100.41 | "Universal provider proxy for OpenAI Codex Claude Code - use any LLM (Claude" |
+| [`open-codex`](https://github.com/lidge-jun/opencodex) | 2.100.42 | "Universal provider proxy for OpenAI Codex Claude Code - use any LLM (Claude" |
 | [`open-generative-ai`](https://github.com/Anil-matcha/Open-Generative-AI) | 2.1.0 | "Uncensored AI Image Video Generator - Free AI image video generation studio" |
 | [`open-human`](https://github.com/tinyhumansai/openhuman) | 0.64.15 | "The fastest, cheapest, most efficient open-source agent harness. Run more than" |
 | [`open-idea`](https://github.com/l0ng-ai/openidea) | 0.1.64 | "Open-source IDE with a workspace for running coding agents in parallel. Code" |
