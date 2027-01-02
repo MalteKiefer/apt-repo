@@ -48,7 +48,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 
 <!-- packages:start -->
 <details>
-<summary>Show all 208 packages</summary>
+<summary>Show all 209 packages</summary>
 
 | Package | Version | Description |
 |---|---|---|
@@ -80,6 +80,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`claude-code-desktop`](https://github.com/NanmiCoder/cc-haha) | 0.9.6 | "Claude Code / AI Agent Agent Git Worktree DiffComputer Use H5 Local-first" |
 | [`code-server`](https://github.com/coder/code-server) | 4.151.0 | VS Code in the browser |
 | [`codex-plus-plus`](https://github.com/BigPizzaV3/CodexPlusPlus) | 2.9.33 | "An enhanced tool for CodexApp, striving to make Codex better to use and more" |
+| [`coffer`](https://github.com/MalteKiefer/coffer) | 1.0.0 | "Scheduled, encrypted backups with restic" |
 | [`croc`](https://github.com/schollz/croc) | 11.7.5 | "Easily and securely send things from one computer to another crocodile package" |
 | [`crossdesk`](https://github.com/kunkundi/crossdesk) | 1.7.14-1-20261228 | "Lightweight remote desktop" |
 | [`d2`](https://github.com/d2lang/d2) | 0.12.2 | "D2 is a modern diagram scripting language that turns text to diagrams" |
