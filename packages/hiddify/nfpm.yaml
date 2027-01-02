@@ -1,6 +1,6 @@
 # metadata only: build.sh takes over the upstream .deb
 name: hiddify
-version: 6.4.0
+version: 6.5.0
 description: "Multi-platform auto-proxy client, supporting Sing-box, X-ray, TUIC, Hysteria"
 homepage: https://github.com/hiddify/hiddify-app
 license: GPL-3.0
