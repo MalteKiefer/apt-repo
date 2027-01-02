@@ -109,7 +109,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 | [`flclash`](https://github.com/concord-net/FlClash) | 0.9.7 | "A multi-platform proxy client based on ClashMeta,simple and easy to use" |
 | [`folia-major`](https://github.com/chthollyphile/folia-major) | 0.8.6 | "/navidrome/ A multi-platform music player for local files, Navidrome, and" |
 | [`foundationdb-clients`](https://github.com/apple/foundationdb) | 7.4.8 | "FoundationDB - the open source, distributed, transactional key-value store" |
-| [`freellmapi-desktop`](https://github.com/tashfeenahmed/freellmapi) | 0.16.94 | "10.1 billion tokens per month. 87 free LLM providers. 1,313 free model" |
+| [`freellmapi-desktop`](https://github.com/tashfeenahmed/freellmapi) | 0.16.95 | "10.1 billion tokens per month. 87 free LLM providers. 1,313 free model" |
 | [`fzf`](https://github.com/junegunn/fzf) | 0.77.0 | Command line fuzzy finder |
 | [`genoffice`](https://github.com/genspark-ai/genoffice) | 0.15.1296 | "Free, open-source AI Office suite Docs, Sheets, Slides, PDF, Markdown and HTML" |
 | [`git-cliff`](https://github.com/orhun/git-cliff) | 2.14.2 | "A highly customizable Changelog Generator that follows Conventional Commit" |
