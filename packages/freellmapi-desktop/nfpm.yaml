@@ -1,6 +1,6 @@
 # metadata only: build.sh takes over the upstream .deb
 name: freellmapi-desktop
-version: 0.16.94
+version: 0.16.95
 description: "10.1 billion tokens per month. 87 free LLM providers. 1,313 free model"
 homepage: https://github.com/tashfeenahmed/freellmapi
 license: MIT
